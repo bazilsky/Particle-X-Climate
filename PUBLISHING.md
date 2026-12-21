@@ -19,7 +19,10 @@ Follow these steps exactly. Pull `main` first, and build on what is there now, n
    - For a preprint, add `<span class="tag">Preprint</span>` at the end of the title, inside the link.
 2. **Grant page:** copy the newest `grant/YYYY-MM-DD.html` to the new date. Change the same details and the calls.
    - Sections, in order: Act now, Highlights, Other relevant, Not eligible (NO-GO). Leave out a section with nothing in it.
-   - Label every call: `<span class="tag go">GO</span>` (green), `<span class="tag maybe">MAYBE</span>` (yellow) or `<span class="tag nogo">NO-GO</span>` (red).
+   - Every call is a box (`<div class="it">` inside `<div class="cards">`), in this order: a `<p class="by">` line with the label and the funder, the linked title, the details, then `<p class="due"><strong>Deadline</strong> ...</p>` last. The colours and columns appear by themselves.
+   - Highlights list Fit, Eligibility and Why it might not fit. Other relevant has one short line instead.
+   - Act now uses the same boxes as `<li class="it">` items inside `<ol class="now">`. NO-GO calls are plain items in `<ul class="out">`.
+   - Label every call: `<span class="tag go">GO</span>` (green dot), `<span class="tag maybe">MAYBE</span>` (yellow dot) or `<span class="tag nogo">NO-GO</span>` (red dot).
 3. **Lists:** add the new week at the top of `paper/index.html` and `grant/index.html`.
 4. **Home page:** in `overwatch.html`, change only the block between the `THIS WEEK` comments: the date, both links and both short lines.
 

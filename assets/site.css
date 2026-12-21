@@ -49,8 +49,8 @@ h3 a:hover{background:var(--accent)}
 .pair .it{padding-bottom:0}
 /* wide screens: entries sit two across */
 @media(min-width:1000px){
-  body:not(.home) .row>div:has(>.it+.it){display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
-  body:not(.home) .row>div:has(>.it+.it)>.it{padding-bottom:0}
+  body:not(.home) .row>div:not(.cards):has(>.it+.it){display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+  body:not(.home) .row>div:not(.cards):has(>.it+.it)>.it{padding-bottom:0}
   body:not(.home) .row .it:only-child>ul{columns:2;column-gap:40px}
   body:not(.home) .row .it:only-child li{break-inside:avoid;margin:0;padding-bottom:8px}
 }
@@ -87,6 +87,41 @@ body:not(.home) h1,body:not(.home) .lead{text-align:center;margin-left:auto;marg
 /* grant pages: sky blue (the menu marks which section a page is in) */
 body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
 
+/* grant weeks: every call is a box. Act now in sky blue, calls in soft tints, NO-GO in one quiet panel */
+.grants .row{display:block;padding-bottom:52px}
+.grants h2{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em;margin-bottom:18px}
+.cards,.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none}
+.now,.cards:has(>.it:nth-child(2):last-child),.cards:has(>.it:nth-child(4):last-child){grid-template-columns:1fr 1fr}
+.grants .it{display:flex;flex-direction:column;position:relative;padding:22px 26px 24px;background:var(--block)}
+.cards .it:hover{background:var(--deep)}
+.cards .it:nth-child(6n+1){--block:#e8f1f8;--deep:#c8dfef}
+.cards .it:nth-child(6n+2){--block:#fcf6da;--deep:#f8eaa6}
+.cards .it:nth-child(6n+3){--block:#ebf2e8;--deep:#cfe0cc}
+.cards .it:nth-child(6n+4){--block:#fbece7;--deep:#f5d0c5}
+.cards .it:nth-child(6n+5){--block:#f0edf8;--deep:#dcd5ee}
+.cards .it:nth-child(6n+6){--block:#f5f0e7;--deep:#e6dac5}
+.now .it{--block:var(--accent)}
+.grants .it p,.grants .it li{font-size:15px;line-height:1.5}
+.grants .it .by{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 16px;font-size:14px}
+.grants .it h3{font-size:clamp(21px,1.7vw,25px);line-height:1.2;margin-bottom:8px}
+.grants .it h3 a:hover{background:none}
+.grants .it h3 a::after{content:"";position:absolute;inset:0}
+.grants .it li{margin-top:8px}
+.now .it p{color:var(--ink)}
+/* the deadline sits on the bottom line of every box */
+.grants .it .due{margin-top:auto;padding-top:20px;color:var(--ink)}
+.due strong{display:block;border-top:1px solid rgb(20 19 12/.16);padding-top:12px;font-size:13px;font-weight:400;color:var(--soft)}
+/* labels: a white pill with a coloured dot, clear on any tint */
+.grants .tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:99px;background:#fff;font-size:12px;line-height:1.4;white-space:nowrap}
+.grants .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#7a9fbd}
+.grants .tag.go::before{background:#3f9b35}
+.grants .tag.maybe::before{background:#e3b000}
+.grants .tag.nogo::before{background:#d4513e}
+.out{list-style:none;columns:2;column-gap:48px;padding:26px 28px 12px;background:#f5f5f3;color:var(--soft);font-size:15px}
+.out li{break-inside:avoid;padding-bottom:14px}
+.out .tag{margin-right:4px}
+.out a{color:var(--ink)}
+
 /* home page: lavender, with each entry as a block */
 .home{--accent:#e9e5f4;--block:#f7f5fb}
 .home .row{display:block;padding-bottom:32px}
@@ -112,7 +147,7 @@ body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;font-size:15px;padding-top:28px;padding-bottom:24px}
 
 @media(max-width:999px){
-  .papers{grid-template-columns:1fr 1fr}
+  .papers,.cards{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
   .top nav{gap:0 18px}
@@ -123,6 +158,10 @@ body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
   .papers .it{min-height:0;padding:18px 18px 20px}
   .papers .it::before{font-size:40px;margin-bottom:10px}
   .papers h3{font-size:21px}
+  .grants .row{padding-bottom:40px}
+  .grants .cards,.grants .now{grid-template-columns:minmax(0,1fr);gap:12px}
+  .grants .it{padding:18px 18px 20px}
+  .out{columns:1;padding:20px 18px 8px}
   .home .row>div,.home .row>div.pair{gap:12px}
   .home .row>div:not(.pair){grid-template-columns:minmax(0,1fr)}
   .home .row .it{padding:18px 18px 20px}
