@@ -12,7 +12,7 @@ Only website files belong in this repo. It is public, so keep research files, dr
 There are no other sections.
 
 ## Adding a week
-1. Copy the newest page in `paper/` and `grant/`, and change the dates (title, description, canonical link, heading) and the content.
+1. Copy the newest page in `paper/` and `grant/`, and change the dates (title, description, canonical link, heading) and the content. Paper pages are just the numbered list of six: no dates per paper, no intro line, no "About this list".
 2. Add the new week at the top of each folder's `index.html`.
 3. Update the block between the `THIS WEEK` comments in `overwatch.html`.
 
