@@ -28,7 +28,7 @@ sub,sup{font-size:.68em;line-height:0}
 .brand{font-weight:600}
 .top nav,.foot nav{display:flex;flex-wrap:wrap;gap:0 22px}
 h1{font:600 clamp(38px,7.6vw,92px)/1 var(--head);letter-spacing:-.03em;margin-top:clamp(72px,16vh,170px);text-wrap:balance}
-h1 span{display:block;font-weight:400}
+h1 span{display:block;font-weight:400;font-size:max(.48em,24px);line-height:1.2;letter-spacing:-.015em;margin-top:.35em}
 .home h1{font-size:clamp(34px,8.9vw,136px);line-height:.95;letter-spacing:-.035em}
 .lead{font-size:clamp(17px,1.9vw,24px);line-height:1.45;max-width:46em;margin-top:18px;text-wrap:pretty}
 .nb{white-space:nowrap}
