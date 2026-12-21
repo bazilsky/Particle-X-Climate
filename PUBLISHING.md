@@ -7,7 +7,7 @@ Only website files belong in this repo. It is public, so keep research files, dr
 ## Layout
 - `overwatch.html`: the home page (`_redirects` sends `/` to it)
 - `paper/`, `grant/`: one page per Wednesday, plus an index in each folder
-- `assets/site.css`: the only stylesheet; colour and fonts are set at the top (home lavender, paper pages butter, grant pages sky blue)
+- `assets/site.css`: the only stylesheet; colour and fonts are set at the top (home lavender fading to blush, paper pages butter, grant pages sky blue)
 
 There are no other sections.
 

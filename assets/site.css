@@ -129,7 +129,13 @@ body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
 .home h2 span{display:inline;margin-left:.3em}
 .home .row>div,.home .row>div.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .home .row .it{position:relative;background:var(--block);padding:26px 28px 28px}
-.home .it:hover{background:var(--accent)}
+.home .it:hover{background:var(--deep,var(--accent))}
+/* lavender fades to blush: down the band, then box by box */
+.home .band{background:linear-gradient(165deg,#e4dff3 0%,#ece3f1 45%,#f8e3e6 100%)}
+.home .row:nth-of-type(1) .it:nth-child(1){--block:#f1edf9;--deep:#e2daf2}
+.home .row:nth-of-type(1) .it:nth-child(2){--block:#f6ecf5;--deep:#ecd9ea}
+.home .row:nth-of-type(2) .it:nth-child(1){--block:#faecf0;--deep:#f4d8e0}
+.home .row:nth-of-type(2) .it:nth-child(2){--block:#fceeea;--deep:#f8dbd3}
 .home h3{font-size:clamp(24px,2.5vw,36px);line-height:1.12;letter-spacing:-.02em}
 .home .pair h3{font-size:clamp(22px,1.8vw,26px)}
 .home h3 a:hover{background:none}
