@@ -15,8 +15,8 @@ There are no other sections.
 Follow these steps exactly. Pull `main` first, and build on what is there now, never on an older copy.
 
 1. **Paper page:** copy the newest `paper/YYYY-MM-DD.html` to the new date. Change the title, description, canonical link, heading date and the six papers.
-   - Six `<li class="it">` items inside `<ol class="papers">`: linked title, then authors and journal. The numbers appear by themselves.
-   - Write "preprint" in the authors and journal line when the paper is one.
+   - Six `<li class="it">` items inside `<ol class="papers">`: linked title, then authors and journal. The numbers and the blocks (three rows of two) appear by themselves.
+   - For a preprint, add `<span class="tag">Preprint</span>` at the end of the title, inside the link.
 2. **Grant page:** copy the newest `grant/YYYY-MM-DD.html` to the new date. Change the same details and the calls.
    - Sections, in order: Act now, Highlights, Other relevant, Not eligible (NO-GO). Leave out a section with nothing in it.
    - Label every call: `<span class="tag go">GO</span>` (green), `<span class="tag maybe">MAYBE</span>` (yellow) or `<span class="tag nogo">NO-GO</span>` (red).

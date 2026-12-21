@@ -2,6 +2,7 @@
    Change the colour or the fonts here and the whole site follows. */
 :root{
   --accent:#f8eaa6;
+  --block:#fdf8e1;
   --go:#bfe5b5;
   --nogo:#f7c0b8;
   --ink:#14130c;
@@ -43,15 +44,19 @@ h3 a{text-decoration:none}
 h3 a:hover{background:var(--accent)}
 .it{padding-bottom:22px}
 .it:last-child{padding-bottom:0}
-/* numbered papers: the numbers come from the list itself */
-.papers{list-style:none;counter-reset:n}
-.papers .it{counter-increment:n;display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 12px}
-.papers .it::before{content:counter(n);grid-row:1/3;font:600 23px/1.22 var(--head)}
-.papers .it>*{grid-column:2}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
 .pair .it{padding-bottom:0}
 .it p,.it li{color:var(--soft);font-size:16px;text-wrap:pretty}
 .it p{margin-top:4px}
+/* papers: six blocks, two across; the numbers come from the list itself */
+.papers{list-style:none;counter-reset:n;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.papers .it{counter-increment:n;display:flex;flex-direction:column;position:relative;min-height:230px;padding:22px 24px 24px;background:var(--block)}
+.papers .it:hover{background:var(--accent)}
+.papers .it::before{content:counter(n);font:400 52px/1 var(--head);margin-bottom:18px}
+.papers h3{font-size:24px;line-height:1.2}
+.papers h3 a:hover{background:none}
+.papers h3 a::after{content:"";position:absolute;inset:0}
+.papers .it p{margin-top:auto;padding-top:16px;font-size:15px}
 .it ul{list-style:none;margin-top:6px}
 .it li{margin-top:3px}
 .it li strong{color:var(--ink)}
@@ -75,4 +80,8 @@ h3 a:hover{background:var(--accent)}
   h1{margin-top:clamp(56px,11vh,96px)}
   .row{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:38px}
   h2 span{display:inline}
+  .papers{grid-template-columns:minmax(0,1fr);gap:12px}
+  .papers .it{min-height:0;padding:18px 18px 20px}
+  .papers .it::before{font-size:40px;margin-bottom:10px}
+  .papers h3{font-size:21px}
 }
