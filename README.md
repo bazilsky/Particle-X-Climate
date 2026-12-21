@@ -11,9 +11,26 @@ Only website files belong in this repo. It is public, so keep research files, dr
 
 There are no other sections.
 
-## Adding a week
-1. Copy the newest page in `paper/` and `grant/`, and change the dates (title, description, canonical link, heading) and the content. Paper pages are just the numbered list of six: no dates per paper, no intro line, no "About this list". Grant pages have no intro line or "About this list" either; label each call with `tag go` (green), `tag maybe` (yellow) or `tag nogo` (red).
-2. Add the new week at the top of each folder's `index.html`.
-3. Update the block between the `THIS WEEK` comments in `overwatch.html`.
+## Adding a week (every Wednesday)
+Follow these steps exactly. Pull `main` first, and build on what is there now, never on an older copy.
 
-Keep the page markup as it is: no extra styles or scripts, no bylines, and nothing personal about applicants on grant pages.
+1. **Paper page:** copy the newest `paper/YYYY-MM-DD.html` to the new date. Change the title, description, canonical link, heading date and the six papers.
+   - Six `<li class="it">` items inside `<ol class="papers">`: linked title, then authors and journal. The numbers appear by themselves.
+   - Write "preprint" in the authors and journal line when the paper is one.
+2. **Grant page:** copy the newest `grant/YYYY-MM-DD.html` to the new date. Change the same details and the calls.
+   - Sections, in order: Act now, Highlights, Other relevant, Not eligible (NO-GO). Leave out a section with nothing in it.
+   - Label every call: `<span class="tag go">GO</span>` (green), `<span class="tag maybe">MAYBE</span>` (yellow) or `<span class="tag nogo">NO-GO</span>` (red).
+3. **Lists:** add the new week at the top of `paper/index.html` and `grant/index.html`.
+4. **Home page:** in `overwatch.html`, change only the block between the `THIS WEEK` comments: the date, both links and both short lines.
+
+## Never add
+- A joke, intro line or "About this list" on the weekly pages
+- Publication dates or weekday headings above the papers
+- Bylines, or names of agents, bots or assistants
+- Anything personal about the applicant: name, employer, contract, PhD date
+- Other sections (ideas, week pages, notebook, Sky Lab, games)
+- New styles, scripts, fonts, or edits to `assets/site.css` and `_redirects`
+- Any file the website does not need
+
+## Before pushing
+Open the new pages next to last week's. They should look the same, with only the content changed, at desktop and phone width. A normal week changes five files: two new pages, two indexes and `overwatch.html`.
