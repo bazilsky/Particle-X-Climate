@@ -1,17 +1,18 @@
 # particlexclimate.com
 
-Static website for Research Overwatch. Cloudflare Pages publishes the `main` branch.
+Static website for Research Overwatch. Cloudflare publishes the `main` branch.
 
 Only website files belong in this repo. It is public, so keep research files, drafts and personal details out of it.
 
 ## Layout
-- `overwatch.html`: the home page (`_redirects` serves it at `/`)
-- `week/`, `grant/`, `paper/`: one page per Wednesday, plus an index in each folder
-- `idea/`, `custom-idea/`, `guess-the-plot*`: archive
-- `assets/site.css`: the only shared stylesheet; colour and fonts are set at the top
+- `overwatch.html`: the home page (`_redirects` sends `/` to it)
+- `paper/`, `grant/`: one page per Wednesday, plus an index in each folder
+- `assets/site.css`: the only stylesheet; colour and fonts are set at the top
+
+There are no other sections.
 
 ## Adding a week
-1. Copy the newest page in `grant/`, `paper/` and `week/`, and change the dates (title, description, canonical link, heading) and the content.
+1. Copy the newest page in `paper/` and `grant/`, and change the dates (title, description, canonical link, heading) and the content.
 2. Add the new week at the top of each folder's `index.html`.
 3. Update the block between the `THIS WEEK` comments in `overwatch.html`.
 

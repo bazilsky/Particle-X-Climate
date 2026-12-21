@@ -19,15 +19,14 @@ sub,sup{font-size:.68em;line-height:0}
 /* colour band: menu, title, one line */
 .band{background:var(--accent);padding:14px 0 28px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px;font-family:var(--head)}
-.top a,.toc a,.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.top a:hover,.top [aria-current],.toc a:hover,.foot a:hover{text-decoration:underline;text-underline-offset:.3em}
+.top a,.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover,.top [aria-current],.foot a:hover{text-decoration:underline;text-underline-offset:.3em}
 .brand{font-weight:700}
-.top nav,.toc,.foot nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.top nav,.foot nav{display:flex;flex-wrap:wrap;gap:0 22px}
 h1{font:700 clamp(35px,6.8vw,84px)/1 var(--head);letter-spacing:-.04em;margin-top:40px;text-wrap:balance}
 h1 span{display:block;font-weight:400}
 .home h1{font-size:clamp(39px,9.4vw,118px);line-height:.95;letter-spacing:-.05em}
 .lead{font-size:clamp(19px,2.2vw,25px);line-height:1.32;max-width:46ch;margin-top:18px;text-wrap:pretty}
-.toc{font-family:var(--head);font-weight:600;font-size:17px;margin:14px 0 -14px}
 
 /* rows: label on the left, content on the right */
 .list{padding-top:36px}
@@ -51,23 +50,13 @@ h3 a:hover{background:var(--accent)}
 .plain{list-style:none;columns:2;column-gap:30px}
 .plain li{break-inside:avoid;padding-bottom:6px}
 
-/* long reading: idea pages and notes */
-.prose>*,.prose article>*{max-width:68ch}
+/* longer notes */
+.prose>*{max-width:68ch}
 .prose p,.prose ul,.prose ol,.prose blockquote{margin:0 0 14px}
 .prose ul,.prose ol{padding-left:1.2em}
 .prose li{margin-bottom:8px}
-.prose h3{margin:0 0 10px}
-.prose article{padding-bottom:26px}
-.prose article:last-child{padding-bottom:0}
-.prose .meta,.prose .url,.prose .caveat,.note{color:var(--soft);font-size:17px}
-.prose .lede{font-size:21px;line-height:1.4}
-.prose .label{font:700 17px/1.3 var(--head);margin:20px 0 4px}
-.prose code{font-size:.86em}
-.prose>:last-child,.prose article>:last-child{margin-bottom:0}
-.prose .scroll{max-width:100%;overflow-x:auto}
-table{border-collapse:collapse;font-size:16px;line-height:1.4}
-th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-top:1px solid var(--ink)}
-th{font-family:var(--head)}
+.note{color:var(--soft);font-size:17px}
+.prose>:last-child{margin-bottom:0}
 
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;font-family:var(--head);font-size:16px;padding-top:4px;padding-bottom:24px}
 
