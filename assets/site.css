@@ -48,10 +48,10 @@ h3 a:hover{background:var(--accent)}
 .pair .it{padding-bottom:0}
 /* wide screens: entries sit two across */
 @media(min-width:1000px){
-  .row>div:has(>.it+.it){display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
-  .row>div:has(>.it+.it)>.it{padding-bottom:0}
-  .row .it:only-child>ul{columns:2;column-gap:40px}
-  .row .it:only-child li{break-inside:avoid;margin:0;padding-bottom:8px}
+  body:not(.home) .row>div:has(>.it+.it){display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+  body:not(.home) .row>div:has(>.it+.it)>.it{padding-bottom:0}
+  body:not(.home) .row .it:only-child>ul{columns:2;column-gap:40px}
+  body:not(.home) .row .it:only-child li{break-inside:avoid;margin:0;padding-bottom:8px}
 }
 .it p,.it li{color:var(--soft);font-size:16px;text-wrap:pretty}
 .it p{margin-top:4px}
@@ -72,6 +72,21 @@ h3 a:hover{background:var(--accent)}
 .tag.go{background:var(--go)}
 .tag.maybe{background:var(--accent)}
 .tag.nogo{background:var(--nogo)}
+
+/* home page: lavender, with each entry as a block */
+.home{--accent:#dcd5ee;--block:#f4f1fa}
+.home .row{display:block;padding-bottom:32px}
+.home h2{margin-bottom:14px}
+.home h2 span{display:inline;margin-left:.3em}
+.home .row>div,.home .row>div.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.home .row .it{position:relative;background:var(--block);padding:26px 28px 28px}
+.home .it:hover{background:var(--accent)}
+.home h3{font-size:clamp(24px,2.5vw,36px);line-height:1.12;letter-spacing:-.02em}
+.home .pair h3{font-size:clamp(22px,1.8vw,26px)}
+.home h3 a:hover{background:none}
+.home h3 a::after{content:"";position:absolute;inset:0}
+.home .it p{margin-top:10px;max-width:58ch}
+.home .pair .it p{margin-top:6px}
 
 /* longer notes */
 .prose p,.prose ul,.prose ol,.prose blockquote{margin:0 0 14px}
@@ -94,4 +109,7 @@ h3 a:hover{background:var(--accent)}
   .papers .it{min-height:0;padding:18px 18px 20px}
   .papers .it::before{font-size:40px;margin-bottom:10px}
   .papers h3{font-size:21px}
+  .home .row>div,.home .row>div.pair{gap:12px}
+  .home .row>div:not(.pair){grid-template-columns:minmax(0,1fr)}
+  .home .row .it{padding:18px 18px 20px}
 }
