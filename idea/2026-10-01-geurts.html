@@ -1,378 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>@view-transition{navigation:auto}</style>
-  <script>document.documentElement.classList.add('js-ready');</script>
-  <link rel="stylesheet" href="/assets/motion.css">
-  <link rel="stylesheet" href="/assets/studio.css">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Idea path — Geurts et al. — 1 October 2026</title>
-  <meta name="description" content="Chosen paper, takeaways, ideas, and research directions for Geurts et al. on 1 October 2026.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c1915;
-      --muted: #5c564c;
-      --paper: #f6f1e7;
-      --card: #fffdf8;
-      --line: #e2d8c8;
-      --rust: #9a3b24;
-      --rust-soft: #f3e4dc;
-      --teal: #1f4d45;
-      --teal-soft: #e4eeeb;
-      --gold: #8a6a2f;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 480px at 90% -10%, #efe4cf 0%, transparent 55%),
-        var(--paper);
-      font-family: "Source Sans 3", "Segoe UI", sans-serif;
-      font-size: 1.1125rem;
-      line-height: 1.55;
-    }
-
-    a { color: var(--rust); }
-
-    .wrap {
-      width: min(1080px, calc(100% - 2.5rem));
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.4rem 0 0.6rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mark {
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 620;
-      letter-spacing: -0.02em;
-      font-size: 1.15rem;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    nav a:hover { color: var(--ink); }
-
-
-    .menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.4rem 0.85rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .menu-toggle:focus-visible {
-      outline: 2px solid var(--rust);
-      outline-offset: 2px;
-    }
-
-    .hero { padding: 3rem 0 2rem; }
-
-    .kicker {
-      margin: 0 0 0.8rem;
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-
-    .lede {
-      margin: 1.1rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    section { padding: 0.5rem 0 2.5rem; }
-
-    h2 {
-      margin: 0 0 1.1rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
-    }
-
-    .takeaways, .picked, article {
-      text-align: justify;
-      -webkit-hyphens: auto;
-      hyphens: auto;
-    }
-
-    .takeaways, .picked, article {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.25rem 1.3rem 1.35rem;
-    }
-
-    .takeaways { margin-bottom: 1.5rem; }
-    .picked { margin-bottom: 1.5rem; }
-
-    .ideas { display: grid; gap: 1rem; }
-
-    .takeaways h3, .picked h3, article h3 {
-      margin: 0 0 0.65rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
-    .picked h3 { font-size: 1.25rem; }
-    .takeaways h3 { font-size: 1.15rem; }
-    article h3 { font-size: 1.2rem; }
-
-    .takeaways h3 + h3 { margin-top: 1.35rem; }
-
-    .takeaways p, .picked p, article p, article li {
-      color: var(--muted);
-      font-size: 1.0425rem;
-    }
-
-    .takeaways p, article p { margin: 0; }
-    .takeaways p + p, article p + p, article p + ul, article ul + p { margin-top: 0.85rem; }
-
-    .takeaways .caveat {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      font-style: italic;
-    }
-
-    .meta { margin: 0; color: var(--muted); font-size: 1.0425rem; }
-
-    .url {
-      margin: 0.75rem 0 0;
-      word-break: break-all;
-      font-size: 0.92rem;
-    }
-
-    article ul {
-      margin: 0.75rem 0 0;
-      padding-left: 1.15rem;
-      text-align: left;
-    }
-
-    article li { margin: 0.35rem 0; }
-
-    .label {
-      margin: 0 0 0.55rem;
-      color: var(--teal);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .fence {
-      margin: 1.25rem 0 0;
-      padding: 1rem 1.15rem;
-      background: var(--rust-soft);
-      border-radius: 12px;
-      color: var(--ink);
-      font-size: 0.95rem;
-    }
-
-    .fence ul { margin: 0.55rem 0 0; padding-left: 1.15rem; }
-    .fence li { margin: 0.35rem 0; }
-
-    .joint {
-      margin: 1.25rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .signoff {
-      margin: 1.25rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.2rem 0 2.4rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-
-    /* Mobile-only sticky TOC */
-    .sticky-toc {
-      display: none;
-    }
-
-    @media (max-width: 700px) {
-      .sticky-toc {
-        display: flex;
-        gap: 0.15rem;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        margin: 0 -1.25rem;
-        padding: 0 0.75rem;
-        min-height: 44px;
-        align-items: stretch;
-        background: var(--card);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 1px 0 rgba(28, 25, 21, 0.04);
-      }
-
-      .sticky-toc a {
-        flex: 0 0 auto;
-        display: inline-flex;
-        align-items: center;
-        padding: 0.65rem 0.7rem;
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.82rem;
-        font-weight: 600;
-        white-space: nowrap;
-        border-bottom: 2px solid transparent;
-      }
-
-      .sticky-toc a:hover,
-      .sticky-toc a:focus {
-        color: var(--ink);
-        border-bottom-color: var(--rust);
-      }
-
-      #chosen, #takeaways, #ideas, #directions, #fences,
-      [id^="idea-"] {
-        scroll-margin-top: 52px;
-      }
-    }
-
-    
-    /* always-menu: dropdown at all widths */
-    header {
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    header #site-nav {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 0.35rem 0 0.6rem;
-    }
-    header:has(#nav-toggle:checked) #site-nav,
-    header.nav-open #site-nav {
-      display: flex;
-    }
-    header #site-nav a {
-      padding: 0.65rem 0.2rem;
-      border-bottom: 1px solid var(--line);
-    }
-    header #site-nav a:last-child { border-bottom: 0; }
-
-    @media (max-width: 800px) {
-      header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-      }
-
-      footer { flex-direction: column; }
-    }
-  </style>
-  <link rel="stylesheet" href="/assets/atmos.css">
-  <link rel="stylesheet" href="/assets/atmos-page.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea path — Geurts et al. — 1 October 2026</title>
+<meta name="description" content="Chosen paper, takeaways, ideas, and research directions for Geurts et al. on 1 October 2026.">
+<link rel="canonical" href="https://particlexclimate.com/idea/2026-10-01-geurts">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="pxc-shell atmos-sub atmos-read">
-  <header class="ph">
-    <a class="brand" href="/">Particle X Climate</a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden">
-    <label for="nav-toggle" class="menu-toggle" aria-controls="site-nav">Menu</label>
-    <nav id="site-nav" class="pnav">
-      <a href="../overwatch.html">Home</a>
-      <a href="../grant/index.html">Grant path</a>
-      <a href="../paper/index.html">Paper path</a>
-      <a href="index.html" aria-current="true">Idea path</a>
-      <a href="../custom-idea/index.html">Custom idea path</a>
-      <a href="../overwatch.html#team">Team</a>
-      <a href="../overwatch.html#remit">Remit</a>
-    </nav>
-  </header>
-  <div class="wrap">
+<body>
+<div class="band"><div class="w">
+<header class="top"><a class="brand" href="/">Particle X Climate</a><nav aria-label="Site"><a href="/week/">Weeks</a><a href="/grant/">Grants</a><a href="/paper/">Papers</a><a href="/idea/" aria-current="true">Ideas</a></nav></header>
+<h1>Geurts et al. <span>1 October 2026</span></h1>
+<p class="lead">Takeaways, three ideas, and research directions. Host model in the paper is SOCOLv4. Any UKESM/GLOMAP path stays (inferred). Grant-agnostic — no call names.</p>
+<nav class="toc" aria-label="On this page"><a href="#chosen">Chosen</a><a href="#takeaways">Takeaways</a><a href="#ideas">Ideas</a><a href="#directions">Directions</a><a href="#fences">Fences</a></nav>
+</div></div>
+<main class="w list">
+<section class="row" id="chosen"><h2>Chosen paper</h2><div class="prose">
 
-    <nav class="sticky-toc" aria-label="On this page">
-      <a href="#chosen">Chosen</a>
-      <a href="#takeaways">Takeaways</a>
-      <a href="#ideas">Ideas</a>
-      <a href="#directions">Directions</a>
-      <a href="#fences">Fences</a>
-    </nav>
-
-
-    <section class="hero">
-      <p class="kicker motion-enter">1 October 2026 · Paper 3</p>
-      <h1 class="motion-line"><span>Geurts et al.</span></h1>
-      <p class="lede motion-enter">Takeaways, three ideas, and research directions. Host model in the paper is SOCOLv4. Any UKESM/GLOMAP path stays (inferred). Grant-agnostic — no call names.</p>
-    </section>
-
-    <section id="chosen">
-      <h2 class="motion-reveal">Chosen paper</h2>
+      
       <div class="picked">
         <h3>Materials with smaller absorptivity could reduce detrimental impacts of stratospheric aerosol injection on the hydrological cycle</h3>
         <p class="meta">Geurts, M., et al. (2026): Materials with smaller absorptivity could reduce detrimental impacts of stratospheric aerosol injection on the hydrological cycle. Environ. Res. Lett., 21, 134037.</p>
         <p class="url"><a href="https://doi.org/10.1088/1748-9326/ae7e0d" target="_blank" rel="noopener noreferrer">https://doi.org/10.1088/1748-9326/ae7e0d</a></p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="takeaways"><h2>Paper takeaways</h2><div class="prose">
 
-    <section id="takeaways">
-      <h2 class="motion-reveal">Paper takeaways</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Site-only notes on what the paper delivered.</p>
       <div class="takeaways">
         <h3>What they got right (main result)</h3>
@@ -380,10 +39,11 @@
         <h3>What they didn’t quite nail</h3>
         <p>Solid particles are injected as monodisperse aerosols at ideal scattering sizes, with sub-grid plume microphysics neglected, so agglomeration and cooling-efficiency losses inside real plumes are outside the experiment. Heterogeneous surface chemistry on solid particles and interactions with sulfuric acid are omitted, so the study does not constrain how coupled chemistry would reshape ozone, LSW, or the hydrological ranking. Aerosol–cloud interactions are absent; the paper calls for further study rather than quantifying whether clouds change material benefits. The design is tropical injection only, so claims about less-absorptive materials under off-equatorial or other strategies remain open, as do finer local and seasonal monsoon diagnoses for regional outliers.</p><p class="caveat">Reader caveat (not a paper flaw): the low-absorptivity hydrological advantage is a constraint-call result under idealized SOCOLv4 assumptions — it is not proof the benefit survives once plume microphysics and heterogeneous chemistry are constrained, not a finding that clouds already offset the ranking, and not evidence that lower-absorptivity materials are ozone-safer or GLOMAP-ready. Any UKESM/GLOMAP path is outside this host.</p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="ideas"><h2>Ideas</h2><div class="prose">
 
-    <section id="ideas">
-      <h2 class="motion-reveal">Ideas</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Scientific hooks: what questions are worth chasing.</p>
       <div class="ideas">
         <article id="idea-1">
@@ -402,13 +62,14 @@
           <p>Geurts’s hydrological and circulation comparison is exclusively tropical G6-style injection (18–20 km, 10°S–10°N). The authors state that assessing the benefits of less absorptive SPs therefore requires exploration of alternative injection strategies; that future SP-SAI studies should aim to minimize meridional / inter-hemispheric gradient perturbations that reshape seasonal Hadley responses; and that local and seasonal monsoon impacts need further investigation to understand NH–SH and regional contrasts (e.g. South Asia, South America deviations). A follow-on keeps the material lever (sulfur vs alumina/calcite/diamond) but changes strategy and regional diagnostics — without treating the tropical-only ranking as strategy-complete, and without claiming UKESM/GLOMAP already hosts this matrix.</p>
         </article>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="directions"><h2>Research directions</h2><div class="prose">
 
-    <section id="directions">
-      <h2 class="motion-reveal">Research directions</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Ideas (above) are the scientific hooks — what questions are worth chasing from Geurts. Directions (below) are how those hooks could become actual modelling or process work. Grant-agnostic: no funding-call targeting.</p>
       <div class="ideas">
-        <article class="motion-reveal">
+        <article>
           <h3>Direction A ↔ Idea 1 — Constrain plume microphysics and SP heterogeneous chemistry <em>(author documented constraint call)</em></h3>
           <p><strong>Hook:</strong> Less LW-absorptive SPs reduce apparent hydrological sensitivity and LSW/circulation side effects in Geurts’s idealized SOCOLv4 G6-style runs, but SP injections are monodisperse at ideal sizes, sub-grid plume microphysics are neglected, and SP–H₂SO₄ / heterogeneous surface chemistry are omitted; authors call for lab and process-level constraints <em>(author documented)</em>.</p>
           <p><strong>Next steps (paper-owned host first):</strong></p>
@@ -416,7 +77,7 @@
           <p><strong>(inferred) UKESM/GLOMAP track (gated):</strong> Only after a written readiness check on GLOMAP solid-particle modes + UKCA solid-surface kinetics, ask whether a G6-style material comparison in UKESM reproduces or overturns Geurts’s Fa / hydrological hierarchy. Do not call Geurts GLOMAP-ready.</p>
           <p><strong>Hard fences:</strong> Q1 = constraint call, not survival proof; no ozone-safer framing; SOCOLv4 ≠ UKESM/GLOMAP without <strong>(inferred)</strong> tags.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction B ↔ Idea 2 — Quantify aerosol–cloud interactions with SAI materials <em>(author documented study call)</em></h3>
           <p><strong>Hook:</strong> Model omits ACI; authors say cloud–aerosol interactions with SAI materials need to be studied further to understand material benefits fully; “could offset” high-cloud thickening is an example, not a finding <em>(author documented)</em>.</p>
           <p><strong>Next steps:</strong></p>
@@ -424,7 +85,7 @@
           <p><strong>(inferred) UKESM track:</strong> Only if solid-particle ACI pathways are available and documented; otherwise keep the study in a host that already carries SP microphysics + an ACI option. Tag any UKESM/GLOMAP ACI path <strong>(inferred)</strong>.</p>
           <p><strong>Hard fences:</strong> Do not claim Geurts found that clouds offset the ranking; do not use ACI to smuggle ozone-safer or GLOMAP-ready claims.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction C ↔ Idea 3 — Alternative injection strategies + local/seasonal monsoon diagnosis <em>(author documented)</em></h3>
           <p><strong>Hook:</strong> Paper is tropical-injection only; authors state that assessing less-absorptive SP benefits requires alternative injection strategies, that SP-SAI studies should minimize gradient perturbations affecting seasonal Hadley responses, and that local/seasonal monsoon impacts need further work <em>(author documented)</em>.</p>
           <p><strong>Next steps:</strong></p>
@@ -435,19 +96,13 @@
       </div>
       
       <div class="fence" id="fences">
-        <strong>Dr. Doubt’s fences that must hold:</strong>
+        <strong>Limits that must hold:</strong>
         <ul><li>Idea 1 / Direction A: Constraint call only — never “benefit survives once constrained.” Chemistry citations that modify ozone/LSW are uncertainty context, not an ozone-safer verdict for low-absorptivity materials.</li><li>Idea 2 / Direction B: “Study ACI further” — never “clouds offset the ranking.” The high-cloud “could offset” line stays illustrative.</li><li>Idea 3 / Direction C: Strategy + monsoon scope change — not a rebadge of plume/het or ACI. Tropical-only limit stays explicit.</li><li>Document-wide: Host is SOCOLv4 / monodisperse / no SP het / no ACI. Any UKESM/GLOMAP path stays (inferred) and readiness-gated. Do not frame lower-absorptivity materials as ozone-safer or GLOMAP-ready.</li></ul>
       </div>
-      <p class="signoff">Mrs. Vanguard</p>
-    </section>
-
-    <footer>
-      <a href="/overwatch">Particle X Climate · Research Overwatch</a>
-      <a href="2026-10-01.html">Back to 1 October</a>
-    </footer>
-  </div>
-  <script src="/assets/atmos-page.js"></script>
-  <script src="/assets/atmos.js"></script>
-  <script src="/assets/motion.js" defer></script>
+      
+    
+</div></section>
+</main>
+<footer class="w foot"><nav aria-label="More"><a href="/">Research Overwatch</a><a href="/idea/">All ideas</a></nav><nav aria-label="Archive"><a href="/custom-idea/">Custom ideas</a><a href="/guess-the-plot">Guess the Plot</a></nav></footer>
 </body>
 </html>

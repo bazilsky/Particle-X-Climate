@@ -1,377 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>@view-transition{navigation:auto}</style>
-  <script>document.documentElement.classList.add('js-ready');</script>
-  <link rel="stylesheet" href="/assets/motion.css">
-  <link rel="stylesheet" href="/assets/studio.css">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Custom idea path — Keith — 4 October 2026</title>
-  <meta name="description" content="Chosen paper, takeaways, ideas, and research directions for Keith (2010) on 4 October 2026.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c1915;
-      --muted: #5c564c;
-      --paper: #f6f1e7;
-      --card: #fffdf8;
-      --line: #e2d8c8;
-      --rust: #9a3b24;
-      --rust-soft: #f3e4dc;
-      --teal: #1f4d45;
-      --teal-soft: #e4eeeb;
-      --gold: #8a6a2f;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 480px at 90% -10%, #efe4cf 0%, transparent 55%),
-        var(--paper);
-      font-family: "Source Sans 3", "Segoe UI", sans-serif;
-      font-size: 1.1125rem;
-      line-height: 1.55;
-    }
-
-    a { color: var(--rust); }
-
-    .wrap {
-      width: min(1080px, calc(100% - 2.5rem));
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.4rem 0 0.6rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mark {
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 620;
-      letter-spacing: -0.02em;
-      font-size: 1.15rem;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    nav a:hover { color: var(--ink); }
-
-
-    .menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.4rem 0.85rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .menu-toggle:focus-visible {
-      outline: 2px solid var(--rust);
-      outline-offset: 2px;
-    }
-
-    .hero { padding: 3rem 0 2rem; }
-
-    .kicker {
-      margin: 0 0 0.8rem;
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-
-    .lede {
-      margin: 1.1rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    section { padding: 0.5rem 0 2.5rem; }
-
-    h2 {
-      margin: 0 0 1.1rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
-    }
-
-    .takeaways, .picked, article {
-      text-align: justify;
-      -webkit-hyphens: auto;
-      hyphens: auto;
-    }
-
-    .takeaways, .picked, article {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.25rem 1.3rem 1.35rem;
-    }
-
-    .takeaways { margin-bottom: 1.5rem; }
-    .picked { margin-bottom: 1.5rem; }
-
-    .ideas { display: grid; gap: 1rem; }
-
-    .takeaways h3, .picked h3, article h3 {
-      margin: 0 0 0.65rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
-    .picked h3 { font-size: 1.25rem; }
-    .takeaways h3 { font-size: 1.15rem; }
-    article h3 { font-size: 1.2rem; }
-
-    .takeaways h3 + h3 { margin-top: 1.35rem; }
-
-    .takeaways p, .picked p, article p, article li {
-      color: var(--muted);
-      font-size: 1.0425rem;
-    }
-
-    .takeaways p, article p { margin: 0; }
-    .takeaways p + p, article p + p, article p + ul, article ul + p { margin-top: 0.85rem; }
-
-    .takeaways .caveat {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      font-style: italic;
-    }
-
-    .meta { margin: 0; color: var(--muted); font-size: 1.0425rem; }
-
-    .url {
-      margin: 0.75rem 0 0;
-      word-break: break-all;
-      font-size: 0.92rem;
-    }
-
-    article ul {
-      margin: 0.75rem 0 0;
-      padding-left: 1.15rem;
-      text-align: left;
-    }
-
-    article li { margin: 0.35rem 0; }
-
-    .label {
-      margin: 0 0 0.55rem;
-      color: var(--teal);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .fence {
-      margin: 1.25rem 0 0;
-      padding: 1rem 1.15rem;
-      background: var(--rust-soft);
-      border-radius: 12px;
-      color: var(--ink);
-      font-size: 0.95rem;
-    }
-
-    .fence ul { margin: 0.55rem 0 0; padding-left: 1.15rem; }
-    .fence li { margin: 0.35rem 0; }
-
-    .joint {
-      margin: 1.25rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .signoff {
-      margin: 1.25rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.2rem 0 2.4rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-
-    /* Mobile-only sticky TOC */
-    .sticky-toc {
-      display: none;
-    }
-
-    @media (max-width: 700px) {
-      .sticky-toc {
-        display: flex;
-        gap: 0.15rem;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        margin: 0 -1.25rem;
-        padding: 0 0.75rem;
-        min-height: 44px;
-        align-items: stretch;
-        background: var(--card);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 1px 0 rgba(28, 25, 21, 0.04);
-      }
-
-      .sticky-toc a {
-        flex: 0 0 auto;
-        display: inline-flex;
-        align-items: center;
-        padding: 0.65rem 0.7rem;
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.82rem;
-        font-weight: 600;
-        white-space: nowrap;
-        border-bottom: 2px solid transparent;
-      }
-
-      .sticky-toc a:hover,
-      .sticky-toc a:focus {
-        color: var(--ink);
-        border-bottom-color: var(--rust);
-      }
-
-      #chosen, #takeaways, #ideas, #directions, #fences,
-      [id^="idea-"] {
-        scroll-margin-top: 52px;
-      }
-    }
-
-    
-    /* always-menu: dropdown at all widths */
-    header {
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    header #site-nav {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 0.35rem 0 0.6rem;
-    }
-    header:has(#nav-toggle:checked) #site-nav,
-    header.nav-open #site-nav {
-      display: flex;
-    }
-    header #site-nav a {
-      padding: 0.65rem 0.2rem;
-      border-bottom: 1px solid var(--line);
-    }
-    header #site-nav a:last-child { border-bottom: 0; }
-
-    @media (max-width: 800px) {
-      header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-      }
-
-      footer { flex-direction: column; }
-    }
-  </style>
-  <link rel="stylesheet" href="/assets/atmos.css">
-  <link rel="stylesheet" href="/assets/atmos-page.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom idea path — Keith — 4 October 2026</title>
+<meta name="description" content="Chosen paper, takeaways, ideas, and research directions for Keith (2010) on 4 October 2026.">
+<link rel="canonical" href="https://particlexclimate.com/custom-idea/2026-10-04-keith">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="pxc-shell atmos-sub atmos-read">
-  <header class="ph">
-    <a class="brand" href="/">Particle X Climate</a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden">
-    <label for="nav-toggle" class="menu-toggle" aria-controls="site-nav">Menu</label>
-    <nav id="site-nav" class="pnav">
-      <a href="../overwatch.html">Home</a>
-      <a href="../grant/index.html">Grant path</a>
-      <a href="../paper/index.html">Paper path</a>
-      <a href="../idea/index.html">Idea path</a>
-      <a href="index.html" aria-current="true">Custom idea path</a>
-      <a href="../overwatch.html#team">Team</a>
-      <a href="../overwatch.html#remit">Remit</a>
-    </nav>
-  </header>
-  <div class="wrap">
+<body>
+<div class="band"><div class="w">
+<header class="top"><a class="brand" href="/">Particle X Climate</a><nav aria-label="Site"><a href="/week/">Weeks</a><a href="/grant/">Grants</a><a href="/paper/">Papers</a><a href="/idea/" aria-current="true">Ideas</a></nav></header>
+<h1>Keith <span>4 October 2026</span></h1>
+<p class="lead">Takeaways, five ideas, and research directions for a creator-nominated paper. Site only.</p>
+<nav class="toc" aria-label="On this page"><a href="#chosen">Chosen</a><a href="#takeaways">Takeaways</a><a href="#ideas">Ideas</a><a href="#directions">Directions</a><a href="#fences">Fences</a></nav>
+</div></div>
+<main class="w list">
+<section class="row" id="chosen"><h2>Chosen paper</h2><div class="prose">
 
-    <nav class="sticky-toc" aria-label="On this page">
-      <a href="#chosen">Chosen</a>
-      <a href="#takeaways">Takeaways</a>
-      <a href="#ideas">Ideas</a>
-      <a href="#directions">Directions</a>
-      <a href="#fences">Fences</a>
-    </nav>
-
-    <section class="hero">
-      <p class="kicker motion-enter">4 October 2026 · Custom</p>
-      <h1 class="motion-line"><span>Keith</span></h1>
-      <p class="lede motion-enter">Takeaways, five ideas, and research directions for a creator-nominated paper. Site only.</p>
-    </section>
-
-    <section id="chosen">
-      <h2 class="motion-reveal">Chosen paper</h2>
+      
       <div class="picked">
         <h3>Photophoretic levitation of engineered aerosols for geoengineering</h3>
         <p class="meta">Keith, D.W. (2010). Photophoretic levitation of engineered aerosols for geoengineering. Proc. Natl. Acad. Sci. U.S.A. 107, 16428–16431 (2010).</p>
         <p class="url"><a href="https://doi.org/10.1073/pnas.1009519107" target="_blank" rel="noopener noreferrer">https://doi.org/10.1073/pnas.1009519107</a></p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="takeaways"><h2>Paper takeaways</h2><div class="prose">
 
-    <section id="takeaways">
-      <h2 class="motion-reveal">Paper takeaways</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Site-only notes on what the paper delivered.</p>
       <div class="takeaways">
         <h3>What they got right (main result)</h3>
@@ -383,10 +43,11 @@
         <p class="caveat">Reader caveat (not a paper flaw): An allowable manufacture cost of 60/kg, and a Zeeospheres price below 0.3/kg, are not evidence that the disks can be made or deployed. Keith says the scaling argument does not prove that.</p>
         <p class="caveat">Reader caveat (not a paper flaw): A scheme that matches global-mean temperature by cutting insolation has not, on this paper’s own account, restored preindustrial precipitation and evaporation, and it has not addressed the CO₂ burden.</p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="ideas"><h2>Ideas</h2><div class="prose">
 
-    <section id="ideas">
-      <h2 class="motion-reveal">Ideas</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Scientific hooks: what questions are worth chasing.</p>
       <div class="ideas">
         <article id="idea-1">
@@ -415,13 +76,14 @@
           <p>The paper’s case against sulfate is size control, forward scatter (Pinatubo more than doubled clear-sky diffuse sunlight), and ozone-relevant surface area, and its case for the disk is minimal forward scatter once the radius is large compared with the wavelength, plus a mass-specific cooling design attributed to Teller et al. None of that is a radiative-transfer or ESM result in this paper. Separately, the cost section is an order-of-magnitude argument under explicit GDP assumptions, and Keith says any definitive manufacturability answer would require a sustained research effort. A UKESM/SOCRATES (or equivalent) comparison can prescribe the disk’s stated solar and thermal properties against a sulfate SAI case and report diffuse-to-direct ratio, top-of-atmosphere forcing per unit mass, and surface temperature versus precipitation <strong>(inferred)</strong> diagnostics. It must carry Keith’s own SRM limit: insolation reduction can match global-mean temperature and still leave a climate with less precipitation and less evaporation than preindustrial, and it does not retire the CO₂ burden. Manufacture at 60/kg is not a result of that comparison.</p>
         </article>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="directions"><h2>Research directions</h2><div class="prose">
 
-    <section id="directions">
-      <h2 class="motion-reveal">Research directions</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Ideas (above) are the scientific hooks — what questions are worth chasing from Keith. Directions (below) are how those hooks could become process calculations and, only where the paper’s claim is actually a transport, chemistry, or radiation question, UKESM / UKCA / GLOMAP work.</p>
       <div class="ideas">
-        <article class="motion-reveal">
+        <article>
           <h3>Direction A ↔ Idea 1 — Recompute the disk levitation traps <em>(author documented calculation; inferred sensitivities)</em></h3>
           <p><strong>Hook:</strong> For the stated disk, Keith reports F_P greater than twice the weight under diurnally averaged illumination if absorption is only 10%, with δα = 0.15 called conservative, and says particles might be trapped below the stratopause (“A”) or below the mesopause (“B”). Fig. 2 is the SI energy balance on a 1976 Standard Atmosphere <em>(author documented)</em>.</p>
           <p><strong>Next steps:</strong></p>
@@ -433,7 +95,7 @@
           </ul>
           <p>UKESM is the wrong first instrument. It has no photophoretic force. Do not add a toy lofting term inside the ESM and call it Fig. 2.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction B ↔ Idea 2 — Distribution, winter, lifetime, replenishment <em>(author documented gap)</em></h3>
           <p><strong>Hook:</strong> Unresolved issue (ii) is to predict the distribution under photophoretic motion, gravitational settling, and middle-atmosphere winds. Neglecting photophoresis, the SI gives 0.18 km/day at the stratopause and tens of years to the tropopause, and says particles need not settle out in winter when they are not illuminated. The cost section assumes a 10-year life to turn ∼10⁹ kg into 10⁸ kg/yr <em>(author documented)</em>.</p>
           <p><strong>Next steps:</strong></p>
@@ -446,7 +108,7 @@
           </ul>
           <p><strong>Keep distinct from Direction A:</strong> A asks whether F_P/F_G = 1 anywhere. B asks where particles go over seasons and what lifetime that implies.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction C ↔ Idea 3 — Ozone surface area, including winter <em>(author documented argument; inferred UKCA test)</em></h3>
           <p><strong>Hook:</strong> Lofting “could” or “would” reduce interference with ozone chemistry by getting particles out of the lower stratosphere. The wording in the results section is “might avoid” the reactive-surface disadvantage. No ozone diagnostic is calculated. There is no volcanic analog, which Keith treats as a reason for more concern about unexpected side effects <em>(author documented)</em>.</p>
           <p><strong>UKESM / UKCA next steps:</strong></p>
@@ -458,7 +120,7 @@
           </ul>
           <p><strong>Keep distinct from Direction E:</strong> diffuse sunlight is not an ozone metric. <strong>Keep distinct from Direction B:</strong> winter here is a chemistry-exposure question, not the lifetime question.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction D ↔ Idea 4 — Brewer–Dobson tracer versus unresolved drift speed <em>(author documented split)</em></h3>
           <p><strong>Hook:</strong> Two mechanisms. Stratopause-confined particles “would be transported poleward by the Brewer–Dobson circulation.” A tilted disk is separately assigned printed speeds of order 10² m/s (stratopause) and possibly above 10 m/s (mesopause), while the same section says the stratopause tilted-disk velocities appear slower than Brewer–Dobson transport and that the mesopause time average is difficult because of diurnal cycles. The SI equates balanced-state horizontal drift to settling speed and never evaluates 10² m/s <em>(author documented)</em>.</p>
           <p><strong>Next steps:</strong></p>
@@ -470,7 +132,7 @@
           </ul>
           <p><strong>Keep distinct from Direction A:</strong> vertical trap versus horizontal speed. A trap at “A” does not imply the 10² m/s drift.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction E ↔ Idea 5 — Disk versus sulfate radiation, under Keith’s own SRM limit <em>(author documented design claim; inferred ESM)</em></h3>
           <p><strong>Hook:</strong> Sulfate is called a blunt instrument because of size, forward scatter, and ozone surface. The disk “would produce minimal forward scattering” when its radius is large compared with the wavelength. Pinatubo’s diffuse-light increase (more than a factor of 2) is a citation, not a measurement in this paper. The cost arithmetic is offered only to suggest the possibility cannot be discounted, and “do not prove” manufacture and deployment <em>(author documented)</em>.</p>
           <p><strong>UKESM next steps:</strong></p>
@@ -484,26 +146,20 @@
         </article>
       </div>
       <div class="fence" id="fences">
-        <strong>Dr. Doubt’s fences that must hold:</strong>
+        <strong>Limits that must hold:</strong>
         <ul>
           <li><strong>Idea 1 / Direction A:</strong> F_P/F_G = 1 is the paper’s stability definition. “Exceed 2 times its weight” under diurnally averaged light, 10% absorption, and δα = 0.15 is not a field demonstration. Free-molecular regime is stated, not shown for this disk at every altitude plotted.</li>
           <li><strong>Idea 2 / Direction B:</strong> Assumed 10-year life ≠ SI “tens of years” sink time ≠ mesopause ∼30 km/day. Coagulation is (inferred). GLOMAP spheres are not this disk. Winter without illumination is in the SI.</li>
           <li><strong>Idea 3 / Direction C:</strong> Ozone benefit is not calculated. “Might avoid” and “would reduce” do not survive as findings. No volcanic analog cuts against overconfidence, not against doing the chemistry. No solids-are-ozone-safer bridge.</li>
           <li><strong>Idea 4 / Direction D:</strong> Do not rewrite 10² m/s as 10⁻² m/s or as 0.18 km/day. The SI drift formula and the printed m/s lines disagree; leave the disagreement in the result. A Brewer–Dobson tracer does not validate the tilted disk.</li>
           <li><strong>Idea 5 / Direction E:</strong> Minimal forward scatter is a design sentence. Pinatubo’s factor of two is literature. 60/kg and Zeeospheres do not prove deployment. Global-mean temperature compensation does not restore preindustrial precipitation or evaporation and does not solve CO₂.</li>
-          <li><strong>Document-wide:</strong> No UKESM photophoresis pretence. No email, Drive share, or site edit from this stage. Mrs. Vanguard pushes the site only after Dr. Doubt PASS and Ananth’s go.</li>
+          <li><strong>Document-wide:</strong> No UKESM photophoresis pretence.</li>
         </ul>
       </div>
-      <p class="signoff">Pulse</p>
-    </section>
-
-    <footer>
-      <a href="/overwatch">Particle X Climate · Research Overwatch</a>
-      <a href="index.html">Back to Custom idea path</a>
-    </footer>
-  </div>
-  <script src="/assets/atmos-page.js"></script>
-  <script src="/assets/atmos.js"></script>
-  <script src="/assets/motion.js" defer></script>
+      
+    
+</div></section>
+</main>
+<footer class="w foot"><nav aria-label="More"><a href="/">Research Overwatch</a><a href="/custom-idea/">All custom ideas</a></nav><nav aria-label="Archive"><a href="/custom-idea/">Custom ideas</a><a href="/guess-the-plot">Guess the Plot</a></nav></footer>
 </body>
 </html>

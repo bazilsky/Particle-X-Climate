@@ -1,11 +1,13 @@
-# Old URLs (The Sky Lab used to live at /studio, the Research Notebook at /playground)
-/studio                      /theskylab                   301
-/studio/                     /theskylab                   301
-/studio.html                 /theskylab                   301
-/studio/*                    /theskylab/:splat            301
-/playground                  /researchnotebook/           301
-/playground/                 /researchnotebook/           301
-/playground/index.html       /researchnotebook/           301
-/playground/altitude         /researchnotebook/altitude   301
-/playground/altitude.html    /researchnotebook/altitude   301
-/playground/*                /researchnotebook/:splat     301
+# The home page is the Research Overwatch page
+/                            /overwatch         200
+# Retired sections
+/theskylab                   /                  301
+/theskylab.html              /                  301
+/theskylab/*                 /                  301
+/researchnotebook            /                  301
+/researchnotebook/*          /                  301
+/studio                      /                  301
+/studio.html                 /                  301
+/studio/*                    /                  301
+/playground                  /                  301
+/playground/*                /                  301

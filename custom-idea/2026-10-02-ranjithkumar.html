@@ -1,378 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>@view-transition{navigation:auto}</style>
-  <script>document.documentElement.classList.add('js-ready');</script>
-  <link rel="stylesheet" href="/assets/motion.css">
-  <link rel="stylesheet" href="/assets/studio.css">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Custom idea path — Ranjithkumar et al. — 2 October 2026</title>
-  <meta name="description" content="Chosen paper, takeaways, ideas, and research directions for Ranjithkumar et al. on 2 October 2026.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c1915;
-      --muted: #5c564c;
-      --paper: #f6f1e7;
-      --card: #fffdf8;
-      --line: #e2d8c8;
-      --rust: #9a3b24;
-      --rust-soft: #f3e4dc;
-      --teal: #1f4d45;
-      --teal-soft: #e4eeeb;
-      --gold: #8a6a2f;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 480px at 90% -10%, #efe4cf 0%, transparent 55%),
-        var(--paper);
-      font-family: "Source Sans 3", "Segoe UI", sans-serif;
-      font-size: 1.1125rem;
-      line-height: 1.55;
-    }
-
-    a { color: var(--rust); }
-
-    .wrap {
-      width: min(1080px, calc(100% - 2.5rem));
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.4rem 0 0.6rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mark {
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 620;
-      letter-spacing: -0.02em;
-      font-size: 1.15rem;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    nav a:hover { color: var(--ink); }
-
-
-    .menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.4rem 0.85rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .menu-toggle:focus-visible {
-      outline: 2px solid var(--rust);
-      outline-offset: 2px;
-    }
-
-    .hero { padding: 3rem 0 2rem; }
-
-    .kicker {
-      margin: 0 0 0.8rem;
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-
-    .lede {
-      margin: 1.1rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    section { padding: 0.5rem 0 2.5rem; }
-
-    h2 {
-      margin: 0 0 1.1rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
-    }
-
-    .takeaways, .picked, article {
-      text-align: justify;
-      -webkit-hyphens: auto;
-      hyphens: auto;
-    }
-
-    .takeaways, .picked, article {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.25rem 1.3rem 1.35rem;
-    }
-
-    .takeaways { margin-bottom: 1.5rem; }
-    .picked { margin-bottom: 1.5rem; }
-
-    .ideas { display: grid; gap: 1rem; }
-
-    .takeaways h3, .picked h3, article h3 {
-      margin: 0 0 0.65rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
-    .picked h3 { font-size: 1.25rem; }
-    .takeaways h3 { font-size: 1.15rem; }
-    article h3 { font-size: 1.2rem; }
-
-    .takeaways h3 + h3 { margin-top: 1.35rem; }
-
-    .takeaways p, .picked p, article p, article li {
-      color: var(--muted);
-      font-size: 1.0425rem;
-    }
-
-    .takeaways p, article p { margin: 0; }
-    .takeaways p + p, article p + p, article p + ul, article ul + p { margin-top: 0.85rem; }
-
-    .takeaways .caveat {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      font-style: italic;
-    }
-
-    .meta { margin: 0; color: var(--muted); font-size: 1.0425rem; }
-
-    .url {
-      margin: 0.75rem 0 0;
-      word-break: break-all;
-      font-size: 0.92rem;
-    }
-
-    article ul {
-      margin: 0.75rem 0 0;
-      padding-left: 1.15rem;
-      text-align: left;
-    }
-
-    article li { margin: 0.35rem 0; }
-
-    .label {
-      margin: 0 0 0.55rem;
-      color: var(--teal);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .fence {
-      margin: 1.25rem 0 0;
-      padding: 1rem 1.15rem;
-      background: var(--rust-soft);
-      border-radius: 12px;
-      color: var(--ink);
-      font-size: 0.95rem;
-    }
-
-    .fence ul { margin: 0.55rem 0 0; padding-left: 1.15rem; }
-    .fence li { margin: 0.35rem 0; }
-
-    .joint {
-      margin: 1.25rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .signoff {
-      margin: 1.25rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.2rem 0 2.4rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-
-    /* Mobile-only sticky TOC */
-    .sticky-toc {
-      display: none;
-    }
-
-    @media (max-width: 700px) {
-      .sticky-toc {
-        display: flex;
-        gap: 0.15rem;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        margin: 0 -1.25rem;
-        padding: 0 0.75rem;
-        min-height: 44px;
-        align-items: stretch;
-        background: var(--card);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 1px 0 rgba(28, 25, 21, 0.04);
-      }
-
-      .sticky-toc a {
-        flex: 0 0 auto;
-        display: inline-flex;
-        align-items: center;
-        padding: 0.65rem 0.7rem;
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.82rem;
-        font-weight: 600;
-        white-space: nowrap;
-        border-bottom: 2px solid transparent;
-      }
-
-      .sticky-toc a:hover,
-      .sticky-toc a:focus {
-        color: var(--ink);
-        border-bottom-color: var(--rust);
-      }
-
-      #chosen, #takeaways, #ideas, #directions, #fences,
-      [id^="idea-"] {
-        scroll-margin-top: 52px;
-      }
-    }
-
-    
-    /* always-menu: dropdown at all widths */
-    header {
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    header #site-nav {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 0.35rem 0 0.6rem;
-    }
-    header:has(#nav-toggle:checked) #site-nav,
-    header.nav-open #site-nav {
-      display: flex;
-    }
-    header #site-nav a {
-      padding: 0.65rem 0.2rem;
-      border-bottom: 1px solid var(--line);
-    }
-    header #site-nav a:last-child { border-bottom: 0; }
-
-    @media (max-width: 800px) {
-      header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-      }
-
-      footer { flex-direction: column; }
-    }
-  </style>
-  <link rel="stylesheet" href="/assets/atmos.css">
-  <link rel="stylesheet" href="/assets/atmos-page.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom idea path — Ranjithkumar et al. — 2 October 2026</title>
+<meta name="description" content="Chosen paper, takeaways, ideas, and research directions for Ranjithkumar et al. on 2 October 2026.">
+<link rel="canonical" href="https://particlexclimate.com/custom-idea/2026-10-02-ranjithkumar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="pxc-shell atmos-sub atmos-read">
-  <header class="ph">
-    <a class="brand" href="/">Particle X Climate</a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden">
-    <label for="nav-toggle" class="menu-toggle" aria-controls="site-nav">Menu</label>
-    <nav id="site-nav" class="pnav">
-      <a href="../overwatch.html">Home</a>
-      <a href="../grant/index.html">Grant path</a>
-      <a href="../paper/index.html">Paper path</a>
-      <a href="../idea/index.html">Idea path</a>
-      <a href="index.html" aria-current="true">Custom idea path</a>
-      <a href="../overwatch.html#team">Team</a>
-      <a href="../overwatch.html#remit">Remit</a>
-    </nav>
-  </header>
-  <div class="wrap">
+<body>
+<div class="band"><div class="w">
+<header class="top"><a class="brand" href="/">Particle X Climate</a><nav aria-label="Site"><a href="/week/">Weeks</a><a href="/grant/">Grants</a><a href="/paper/">Papers</a><a href="/idea/" aria-current="true">Ideas</a></nav></header>
+<h1>Ranjithkumar et al. <span>2 October 2026</span></h1>
+<p class="lead">Takeaways, five ideas, and research directions for a creator-nominated paper. Site only.</p>
+<nav class="toc" aria-label="On this page"><a href="#chosen">Chosen</a><a href="#takeaways">Takeaways</a><a href="#ideas">Ideas</a><a href="#directions">Directions</a><a href="#fences">Fences</a></nav>
+</div></div>
+<main class="w list">
+<section class="row" id="chosen"><h2>Chosen paper</h2><div class="prose">
 
-    <nav class="sticky-toc" aria-label="On this page">
-      <a href="#chosen">Chosen</a>
-      <a href="#takeaways">Takeaways</a>
-      <a href="#ideas">Ideas</a>
-      <a href="#directions">Directions</a>
-      <a href="#fences">Fences</a>
-    </nav>
-
-
-    <section class="hero">
-      <p class="kicker motion-enter">2 October 2026 · Custom</p>
-      <h1 class="motion-line"><span>Ranjithkumar et al.</span></h1>
-      <p class="lede motion-enter">Takeaways, five ideas, and research directions for a creator-nominated paper. Site only.</p>
-    </section>
-
-    <section id="chosen">
-      <h2 class="motion-reveal">Chosen paper</h2>
+      
       <div class="picked">
         <h3>Nuclear Conflict in Eastern Europe: Climate disruption and Radiological fallout</h3>
         <p class="meta">Ranjithkumar, A., Mayne, N., Jones, A.C., Haywood, J.M. (2026): Nuclear Conflict in Eastern Europe: Climate disruption and Radiological fallout. npj Clean Air.</p>
         <p class="url"><a href="https://doi.org/10.1038/s44407-026-00064-7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s44407-026-00064-7</a></p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="takeaways"><h2>Paper takeaways</h2><div class="prose">
 
-    <section id="takeaways">
-      <h2 class="motion-reveal">Paper takeaways</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Site-only notes on what the paper delivered.</p>
       <div class="takeaways">
         <h3>What they got right (main result)</h3>
@@ -383,10 +42,11 @@
         <p class="caveat">Reader caveat (not a paper flaw): Calling the results a robust food-security benchmark does not mean food-security outcomes have already been modelled; impact chains still need to be run with the upstream BC-only, single-model, and idealised-fallout fences carried forward.</p>
         <p class="caveat">Reader caveat (not a paper flaw): Idealised upper-bound radionuclide-on-BC deposition is not a full multi-pathway radiological risk assessment, and Glasstone–Dolan 48-hour maps are not ESM-validated plume forecasts.</p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="ideas"><h2>Ideas</h2><div class="prose">
 
-    <section id="ideas">
-      <h2 class="motion-reveal">Ideas</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Scientific hooks: what questions are worth chasing.</p>
       <div class="ideas">
         <article id="idea-1">
@@ -415,13 +75,14 @@
           <p>The abstract and Discussions position the climate–radiological results as a <strong>robust benchmark for food-security and humanitarian-impact assessments</strong>, report NH NPP reductions (Supplementary), and argue that compounding climate cooling, food insecurity, and radiological exposure may amplify health risks beyond dose metrics alone — but the paper does <strong>not</strong> deliver a crop, livestock, fishery, or famine model. An impact-chain follow-on would drive established food-security frameworks (e.g. Xia / Jägermeyr-class) with the published UKESM UKRRUS anomalies (and optional fallout overlays), making the benchmark claim operational <strong>(inferred)</strong> impact modelling; climate fields remain the author-documented input.</p>
         </article>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="directions"><h2>Research directions</h2><div class="prose">
 
-    <section id="directions">
-      <h2 class="motion-reveal">Research directions</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Ideas (above) are the scientific hooks — what questions are worth chasing from Ranjithkumar et al. Directions (below) are how those hooks could become actual UKESM / GLOMAP / impact work.</p>
       <div class="ideas">
-        <article class="motion-reveal">
+        <article>
           <h3>Direction A ↔ Idea 1 — BC vs OC co-emission sensitivity <em>(author documented core)</em></h3>
           <p><strong>Hook:</strong> Paper is BC-only; authors acknowledge OC co-emission as a <strong>key uncertainty</strong> that <strong>is not examined</strong>, citing Pausata-style composition effects on BC lifetime <em>(author documented)</em>.</p>
           <p><strong>UKESM / GLOMAP next steps:</strong></p>
@@ -434,7 +95,7 @@
           </ul>
           <p>Do not treat “BC is the primary driver” or Supplementary Section 1’s other-pollutant note as a completed OC experiment — authors say the OC aspect was not examined.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction B ↔ Idea 2 — Stratospheric coagulation-on <em>(author documented switch; inferred experiment)</em></h3>
           <p><strong>Hook:</strong> Coagulation is turned off in the stratosphere for the 150 nm accumulation-soluble BC injection; climate recovery (~6 years) and BC e-folding (~3.5 years) are reported under that setting <em>(author documented)</em>.</p>
           <p><strong>UKESM / GLOMAP next steps:</strong></p>
@@ -446,7 +107,7 @@
           </ul>
           <p>Keep distinct from Direction A: change microphysical process switch, not OC:BC mix. Do not claim coagulation-off was shown to be harmless.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction C ↔ Idea 3 — Multi-model UKRRUS + INDPAK <em>(author documented ongoing work)</em></h3>
           <p><strong>Hook:</strong> Single ESM; authors place a comprehensive multi-model comparison of <strong>both</strong> INDPAK and UKRRUS beyond this paper’s scope while noting inter-model spread remains important <em>(author documented)</em>.</p>
           <p><strong>UKESM next steps (UKESM-anchored, not vapourware MIP):</strong></p>
@@ -458,7 +119,7 @@
           </ul>
           <p><strong>Keep distinct from A/B:</strong> structural inter-model / source-latitude protocol, not composition or coagulation. Do not re-read “not strongly model-dependent” as closed structural uncertainty.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction D ↔ Idea 4 — Radiological methods: Glasstone near-term + adherence long-term <em>(author documented idealizations)</em></h3>
           <p><strong>Hook:</strong> 48-h fallout is simplified Glasstone–Dolan under mean winds; long-term Cs-137/Sr-90 on BC is an <strong>idealised upper-bound</strong> for soot-borne distribution <em>(author documented)</em>.</p>
           <p><strong>Next steps:</strong></p>
@@ -470,7 +131,7 @@
           </ul>
           <p><strong>Hard fences:</strong> Do not claim the published long-term doses are observationally validated. Upper-bound is for radionuclide <em>distribution with soot</em>, not a full multi-pathway risk assessment. Do not invent food-chain dose as already done.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction E ↔ Idea 5 — Food-security / humanitarian impact chain <em>(author documented benchmark framing)</em></h3>
           <p><strong>Hook:</strong> Abstract offers a robust food-security and humanitarian-impact <strong>benchmark</strong>; paper shows mid-latitude solar/precip stress and NH NPP cuts; Discussions hypothesise compounding climate–food–radiological health stress without quantifying famine or morbidity <em>(author documented)</em>.</p>
           <p><strong>Next steps:</strong></p>
@@ -484,26 +145,20 @@
         </article>
       </div>
       <div class="fence" id="fences">
-        <strong>Dr. Doubt’s fences that must hold:</strong>
+        <strong>Limits that must hold:</strong>
         <ul>
           <li>Idea 1 / Direction A: OC co-emission remains an author-documented unexamined key uncertainty — do not claim the paper closed it via “BC primary driver” language.</li>
           <li>Idea 2 / Direction B: Coagulation-off is a design switch, not a demonstrated null; fire-plume resolution stays gated and <strong>(inferred)</strong>.</li>
           <li>Idea 3 / Direction C: Single-model limit stands; UKESM INDPAK twin ≠ comprehensive multi-model UKRRUS+INDPAK; “not strongly model-dependent” is a suggestion, not a proof.</li>
           <li>Idea 4 / Direction D: Glasstone is empirical/simplified; long-term Cs/Sr-on-BC is idealised upper-bound — no overclaim of validated radiological risk.</li>
           <li>Idea 5 / Direction E: “Robust benchmark” ≠ completed food-security assessment; compounding morbidity is author hypothesis, not a quantified result.</li>
-          <li>Document-wide: Authorship (Ananth lead) does not soften critiques or fences. No email / Drive share / site edit from this stage — Mrs. Vanguard pushes site after Dr. Doubt PASS + Ananth go.</li>
+          
         </ul>
       </div>
-      <p class="signoff">Pulse</p>
-    </section>
-
-    <footer>
-      <a href="/overwatch">Particle X Climate · Research Overwatch</a>
-      <a href="index.html">Back to Custom idea path</a>
-    </footer>
-  </div>
-  <script src="/assets/atmos-page.js"></script>
-  <script src="/assets/atmos.js"></script>
-  <script src="/assets/motion.js" defer></script>
+      
+    
+</div></section>
+</main>
+<footer class="w foot"><nav aria-label="More"><a href="/">Research Overwatch</a><a href="/custom-idea/">All custom ideas</a></nav><nav aria-label="Archive"><a href="/custom-idea/">Custom ideas</a><a href="/guess-the-plot">Guess the Plot</a></nav></footer>
 </body>
 </html>

@@ -1,324 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>@view-transition{navigation:auto}</style>
-  <script>document.documentElement.classList.add('js-ready');</script>
-  <link rel="stylesheet" href="/assets/motion.css">
-  <link rel="stylesheet" href="/assets/studio.css">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grant path — Particle X Climate</title>
-  <meta name="description" content="Weekly Wednesday grant digests for independent research on solar geoengineering, climate modelling, and nuclear-war climate effects.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c1915;
-      --muted: #5c564c;
-      --paper: #f6f1e7;
-      --card: #fffdf8;
-      --line: #e2d8c8;
-      --rust: #9a3b24;
-      --rust-soft: #f3e4dc;
-      --teal: #1f4d45;
-      --teal-soft: #e4eeeb;
-      --gold: #8a6a2f;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 480px at 90% -10%, #efe4cf 0%, transparent 55%),
-        var(--paper);
-      font-family: "Source Sans 3", "Segoe UI", sans-serif;
-      font-size: 1.05rem;
-      line-height: 1.55;
-    }
-
-    a { color: var(--rust); }
-
-    .wrap {
-      width: min(1080px, calc(100% - 2.5rem));
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.4rem 0 0.6rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mark {
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 620;
-      letter-spacing: -0.02em;
-      font-size: 1.15rem;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .mark span { color: var(--rust); }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    nav a:hover { color: var(--ink); }
-
-
-    .menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.4rem 0.85rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .menu-toggle:focus-visible {
-      outline: 2px solid var(--rust);
-      outline-offset: 2px;
-    }
-
-    .hero {
-      padding: 3.2rem 0 2.4rem;
-    }
-
-    .kicker {
-      margin: 0 0 0.8rem;
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-    }
-
-    .lede {
-      margin: 1.1rem 0 0;
-      max-width: 38rem;
-      color: var(--muted);
-      font-size: 1.12rem;
-    }
-
-    section { padding: 0.5rem 0 3rem; }
-
-    h2 {
-      margin: 0 0 1.1rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
-    }
-
-    .week-list {
-      display: grid;
-      gap: 1rem;
-      max-width: 28rem;
-    }
-
-    .week-btn {
-      display: block;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.25rem 1.35rem;
-      color: inherit;
-      text-decoration: none;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .week-btn:hover {
-      border-color: var(--rust);
-      transform: translateY(-1px);
-    }
-
-    .week-btn .day {
-      display: inline-block;
-      margin-bottom: 0.55rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .week-btn h3 {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: 1.35rem;
-      color: var(--ink);
-    }
-
-    .week-btn p {
-      margin: 0.4rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.2rem 0 2.4rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    
-    /* always-menu: dropdown at all widths */
-    header {
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    header #site-nav {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 0.35rem 0 0.6rem;
-    }
-    header:has(#nav-toggle:checked) #site-nav,
-    header.nav-open #site-nav {
-      display: flex;
-    }
-    header #site-nav a {
-      padding: 0.65rem 0.2rem;
-      border-bottom: 1px solid var(--line);
-    }
-    header #site-nav a:last-child { border-bottom: 0; }
-
-    @media (max-width: 800px) {
-      header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-      }
-
-      footer { flex-direction: column; }
-    }
-  </style>
-  <link rel="stylesheet" href="/assets/atmos.css">
-  <link rel="stylesheet" href="/assets/atmos-page.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant path — Particle X Climate</title>
+<meta name="description" content="Weekly Wednesday grant digests for independent research on solar geoengineering, climate modelling, and nuclear-war climate effects.">
+<link rel="canonical" href="https://particlexclimate.com/grant/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="pxc-shell atmos-sub atmos-index">
-  <header class="ph">
-    <a class="brand" href="/">Particle X Climate</a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden">
-    <label for="nav-toggle" class="menu-toggle" aria-controls="site-nav">Menu</label>
-    <nav id="site-nav" class="pnav">
-      <a href="../overwatch.html">Home</a>
-      <a href="index.html" aria-current="page">Grant path</a>
-      <a href="../paper/index.html">Paper path</a>
-      <a href="../overwatch.html#team">Team</a>
-      <a href="../overwatch.html#remit">Remit</a>
-    </nav>
-  </header>
-  <div class="wrap">
-
-    <section class="hero">
-      <p class="kicker motion-enter">Wednesday</p>
-      <h1 class="motion-line"><span>Wednesday grant path</span></h1>
-      <p class="lede motion-enter">Two separate searches, merged into one page. Pick a week to read it.</p>
-    </section>
-
-    <section>
-      <h2 class="motion-reveal">Weeks</h2>
-      <div class="week-list">
-        <a class="week-btn motion-reveal" href="2026-12-16.html">
-          <h3>16 December 2026</h3>
-          <p>No GO this week. The NTR-Net pilots closed on 14 December; MSCA Staff Exchanges is now open until 13 April. Reflective GeoMIP Phase 2 (18 January) and the Horizon Europe SRM topic (16 February) stay open.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-12-09.html">
-          <h3>9 December 2026</h3>
-          <p>No GO this week. The NTR-Net nuclear threat reduction pilots close on 14 December at midday and MSCA Staff Exchanges opens on 15 December. Reflective GeoMIP Phase 2 (18 January) and the Horizon Europe SRM topic (16 February) stay open.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-12-02.html">
-          <h3>2 December 2026</h3>
-          <p>ARIA Forecasting Tipping Points Phase 2 closes on 2 December at 14:00 GMT, and the NTR-Net nuclear threat reduction pilots on 14 December. Reflective GeoMIP Phase 2 (18 January) and the Horizon Europe SRM topic (16 February) stay open.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-11-25.html">
-          <h3>25 November 2026</h3>
-          <p>The UKRI small-satellite sandpit EOI closes on 25 November, Leverhulme Research Project Grants on 1 December, ARIA Tipping Points on 2 December, and the NTR-Net nuclear threat reduction pilots on 14 December. Two Horizon Europe climate topics are now open.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-11-18.html">
-          <h3>18 November 2026</h3>
-          <p>The UKRI small-satellite sandpit EOI closes on 25 November, Leverhulme Research Project Grants on 1 December, ARIA Tipping Points on 2 December, and the new NTR-Net nuclear threat reduction pilots on 14 December. NERC Exploring the Frontiers has closed.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-11-11.html">
-          <h3>11 November 2026</h3>
-          <p>NERC Exploring the Frontiers closes tomorrow, 12 November, the UKRI small-satellite sandpit EOI on 25 November, Leverhulme Research Project Grants on 1 December, ARIA Tipping Points on 2 December. BA/Leverhulme has closed.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-11-04.html">
-          <h3>4 November 2026</h3>
-          <p>BA/Leverhulme closes today at 17:00 GMT, NERC Exploring the Frontiers on 12 November, the UKRI small-satellite sandpit EOI on 25 November, ARIA Tipping Points on 2 December. COST and Dorothy Hodgkin have closed.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-10-28.html">
-          <h3>28 October 2026</h3>
-          <p>COST closes today at 11:00 UK, Dorothy Hodgkin on 29 October, Reflective GeoMIP Phase 1 on 2 November and BA/Leverhulme on 4 November. New: UKRI small-satellite sandpit.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-10-19.html">
-          <h3>19 October 2026</h3>
-          <p>COST Open Call closes Wednesday 28 October and the Dorothy Hodgkin Fellowship on 29 October. Reflective’s GeoMIP call is due 2 November.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-10-12.html">
-          <h3>12 October 2026</h3>
-          <p>ERC Starting Grant closes this Wednesday, 14 October. The Horizon Europe SRM modelling topic is still open, to 16 February 2027.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-10-05.html">
-          <h3>5 October 2026</h3>
-          <p>UK and EU/international passes merged. New: an EU SRM modelling topic and a Reflective GeoMIP call.</p>
-        </a>
-        <a class="week-btn motion-reveal" href="2026-10-01.html">
-          <h3>1 October 2026</h3>
-          <p>UK/UKRI and EU/international passes merged.</p>
-        </a>
-      </div>
-    </section>
-
-    <footer>
-      <a href="/overwatch">Particle X Climate · Research Overwatch</a>
-    </footer>
-  </div>
-  <script src="/assets/atmos-page.js"></script>
-  <script src="/assets/atmos.js"></script>
-  <script src="/assets/motion.js" defer></script>
+<body>
+<div class="band"><div class="w">
+<header class="top"><a class="brand" href="/">Particle X Climate</a><nav aria-label="Site"><a href="/week/">Weeks</a><a href="/grant/" aria-current="page">Grants</a><a href="/paper/">Papers</a><a href="/idea/">Ideas</a></nav></header>
+<h1>Grant path</h1>
+<p class="lead">Two separate searches, merged into one page. Pick a week to read it.</p>
+</div></div>
+<main class="w list">
+<section class="row"><h2>Weeks</h2><div>
+<div class="it"><h3><a href="/grant/2026-12-16">16 December 2026</a></h3><p>No GO this week. The NTR-Net pilots closed on 14 December; MSCA Staff Exchanges is now open until 13 April. Reflective GeoMIP Phase 2 (18 January) and the Horizon Europe SRM topic (16 February) stay open.</p></div>
+<div class="it"><h3><a href="/grant/2026-12-09">9 December 2026</a></h3><p>No GO this week. The NTR-Net nuclear threat reduction pilots close on 14 December at midday and MSCA Staff Exchanges opens on 15 December. Reflective GeoMIP Phase 2 (18 January) and the Horizon Europe SRM topic (16 February) stay open.</p></div>
+<div class="it"><h3><a href="/grant/2026-12-02">2 December 2026</a></h3><p>ARIA Forecasting Tipping Points Phase 2 closes on 2 December at 14:00 GMT, and the NTR-Net nuclear threat reduction pilots on 14 December. Reflective GeoMIP Phase 2 (18 January) and the Horizon Europe SRM topic (16 February) stay open.</p></div>
+<div class="it"><h3><a href="/grant/2026-11-25">25 November 2026</a></h3><p>The UKRI small-satellite sandpit EOI closes on 25 November, Leverhulme Research Project Grants on 1 December, ARIA Tipping Points on 2 December, and the NTR-Net nuclear threat reduction pilots on 14 December. Two Horizon Europe climate topics are now open.</p></div>
+<div class="it"><h3><a href="/grant/2026-11-18">18 November 2026</a></h3><p>The UKRI small-satellite sandpit EOI closes on 25 November, Leverhulme Research Project Grants on 1 December, ARIA Tipping Points on 2 December, and the new NTR-Net nuclear threat reduction pilots on 14 December. NERC Exploring the Frontiers has closed.</p></div>
+<div class="it"><h3><a href="/grant/2026-11-11">11 November 2026</a></h3><p>NERC Exploring the Frontiers closes tomorrow, 12 November, the UKRI small-satellite sandpit EOI on 25 November, Leverhulme Research Project Grants on 1 December, ARIA Tipping Points on 2 December. BA/Leverhulme has closed.</p></div>
+<div class="it"><h3><a href="/grant/2026-11-04">4 November 2026</a></h3><p>BA/Leverhulme closes today at 17:00 GMT, NERC Exploring the Frontiers on 12 November, the UKRI small-satellite sandpit EOI on 25 November, ARIA Tipping Points on 2 December. COST and Dorothy Hodgkin have closed.</p></div>
+<div class="it"><h3><a href="/grant/2026-10-28">28 October 2026</a></h3><p>COST closes today at 11:00 UK, Dorothy Hodgkin on 29 October, Reflective GeoMIP Phase 1 on 2 November and BA/Leverhulme on 4 November. New: UKRI small-satellite sandpit.</p></div>
+<div class="it"><h3><a href="/grant/2026-10-19">19 October 2026</a></h3><p>COST Open Call closes Wednesday 28 October and the Dorothy Hodgkin Fellowship on 29 October. Reflective’s GeoMIP call is due 2 November.</p></div>
+<div class="it"><h3><a href="/grant/2026-10-12">12 October 2026</a></h3><p>ERC Starting Grant closes this Wednesday, 14 October. The Horizon Europe SRM modelling topic is still open, to 16 February 2027.</p></div>
+<div class="it"><h3><a href="/grant/2026-10-05">5 October 2026</a></h3><p>UK and EU/international passes merged. New: an EU SRM modelling topic and a Reflective GeoMIP call.</p></div>
+<div class="it"><h3><a href="/grant/2026-10-01">1 October 2026</a></h3><p>UK/UKRI and EU/international passes merged.</p></div>
+</div></section>
+</main>
+<footer class="w foot"><nav aria-label="More"><a href="/">Research Overwatch</a></nav><nav aria-label="Archive"><a href="/custom-idea/">Custom ideas</a><a href="/guess-the-plot">Guess the Plot</a></nav></footer>
 </body>
 </html>

@@ -1,413 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>@view-transition{navigation:auto}</style>
-  <script>document.documentElement.classList.add('js-ready');</script>
-  <link rel="stylesheet" href="/assets/motion.css">
-  <link rel="stylesheet" href="/assets/studio.css">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Idea path — 22 October 2026 · Wilcox et al.</title>
-  <meta name="description" content="Idea path for 22 October 2026: Wilcox et al. (2026), climate responses to regional aerosol reductions in the Regional Aerosol Model Intercomparison Project (RAMIP).">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c1915;
-      --muted: #5c564c;
-      --paper: #f6f1e7;
-      --card: #fffdf8;
-      --line: #e2d8c8;
-      --rust: #9a3b24;
-      --rust-soft: #f3e4dc;
-      --teal: #1f4d45;
-      --teal-soft: #e4eeeb;
-      --gold: #8a6a2f;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 480px at 90% -10%, #efe4cf 0%, transparent 55%),
-        var(--paper);
-      font-family: "Source Sans 3", "Segoe UI", sans-serif;
-      font-size: 1.1125rem;
-      line-height: 1.55;
-    }
-
-    a { color: var(--rust); }
-
-    .wrap {
-      width: min(1080px, calc(100% - 2.5rem));
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.4rem 0 0.6rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mark {
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 620;
-      letter-spacing: -0.02em;
-      font-size: 1.15rem;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    nav a:hover { color: var(--ink); }
-
-
-    .menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.4rem 0.85rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .menu-toggle:focus-visible {
-      outline: 2px solid var(--rust);
-      outline-offset: 2px;
-    }
-
-    .hero { padding: 3rem 0 2rem; }
-
-    .kicker {
-      margin: 0 0 0.8rem;
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-
-    .lede {
-      margin: 1.1rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    section { padding: 0.5rem 0 2.5rem; }
-
-    h2 {
-      margin: 0 0 1.1rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
-    }
-
-    .takeaways, .picked, article {
-      text-align: justify;
-      -webkit-hyphens: auto;
-      hyphens: auto;
-    }
-
-    .takeaways, .picked, article {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.25rem 1.3rem 1.35rem;
-    }
-
-    .takeaways { margin-bottom: 1.5rem; }
-    .picked { margin-bottom: 1.5rem; }
-
-    .ideas { display: grid; gap: 1rem; }
-
-    .takeaways h3, .picked h3, article h3 {
-      margin: 0 0 0.65rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
-    .picked h3 { font-size: 1.25rem; }
-    .takeaways h3 { font-size: 1.15rem; }
-    article h3 { font-size: 1.2rem; }
-
-    .takeaways h3 + h3 { margin-top: 1.35rem; }
-
-    .takeaways p, .picked p, article p, article li {
-      color: var(--muted);
-      font-size: 1.0425rem;
-    }
-
-    .takeaways p, article p { margin: 0; }
-    .takeaways p + p, article p + p, article p + ul, article ul + p { margin-top: 0.85rem; }
-
-    .takeaways .caveat {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      font-style: italic;
-    }
-
-    .meta { margin: 0; color: var(--muted); font-size: 1.0425rem; }
-
-    .url {
-      margin: 0.75rem 0 0;
-      word-break: break-all;
-      font-size: 0.92rem;
-    }
-
-    article ul {
-      margin: 0.75rem 0 0;
-      padding-left: 1.15rem;
-      text-align: left;
-    }
-
-    article li { margin: 0.35rem 0; }
-
-    .label {
-      margin: 0 0 0.55rem;
-      color: var(--teal);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .fence {
-      margin: 1.25rem 0 0;
-      padding: 1rem 1.15rem;
-      background: var(--rust-soft);
-      border-radius: 12px;
-      color: var(--ink);
-      font-size: 0.95rem;
-    }
-
-    .fence ul { margin: 0.55rem 0 0; padding-left: 1.15rem; }
-    .fence li { margin: 0.35rem 0; }
-
-    .joint {
-      margin: 1.25rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .signoff {
-      margin: 1.25rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.2rem 0 2.4rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-
-    /* Mobile-only sticky TOC */
-    .sticky-toc {
-      display: none;
-    }
-
-    @media (max-width: 700px) {
-      .sticky-toc {
-        display: flex;
-        gap: 0.15rem;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        margin: 0 -1.25rem;
-        padding: 0 0.75rem;
-        min-height: 44px;
-        align-items: stretch;
-        background: var(--card);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 1px 0 rgba(28, 25, 21, 0.04);
-      }
-
-      .sticky-toc a {
-        flex: 0 0 auto;
-        display: inline-flex;
-        align-items: center;
-        padding: 0.65rem 0.7rem;
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.82rem;
-        font-weight: 600;
-        white-space: nowrap;
-        border-bottom: 2px solid transparent;
-      }
-
-      .sticky-toc a:hover,
-      .sticky-toc a:focus {
-        color: var(--ink);
-        border-bottom-color: var(--rust);
-      }
-
-      #chosen, #takeaways, #ideas, #directions, #references,
-      [id^="idea-"] {
-        scroll-margin-top: 52px;
-      }
-    }
-
-    
-    /* always-menu: dropdown at all widths */
-    header {
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    header #site-nav {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 0.35rem 0 0.6rem;
-    }
-    header:has(#nav-toggle:checked) #site-nav,
-    header.nav-open #site-nav {
-      display: flex;
-    }
-    header #site-nav a {
-      padding: 0.65rem 0.2rem;
-      border-bottom: 1px solid var(--line);
-    }
-    header #site-nav a:last-child { border-bottom: 0; }
-
-    @media (max-width: 800px) {
-      header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-      }
-
-      footer { flex-direction: column; }
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      vertical-align: 0.05em;
-      background: var(--rust-soft);
-      color: var(--rust);
-    }
-
-    .tip {
-      margin: 1.4rem 0 0;
-      border-left: 3px solid #0d47a1;
-      padding: 0.15rem 0 0.15rem 1.1rem;
-      max-width: 42rem;
-    }
-    .tip p {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-size: 1.08rem;
-      line-height: 1.35;
-    }
-    .tip.joke p { font-weight: 700; color: #0d47a1; }
-
-    article ol {
-      margin: 0.75rem 0 0;
-      padding-left: 1.4rem;
-      text-align: left;
-    }
-    #references ol li { margin: 0.35rem 0; color: var(--muted); font-size: 0.95rem; }
-    article code { font-size: 0.9em; }
-
-    .table-wrap { overflow-x: auto; margin-top: 0.5rem; }
-    .table-wrap table { border-collapse: collapse; width: 100%; font-size: 0.95rem; text-align: left; }
-    .table-wrap th, .table-wrap td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.6rem; vertical-align: top; color: var(--muted); }
-    .table-wrap th { color: var(--ink); font-weight: 600; }
-    .table-wrap + p { margin-top: 0.85rem; }
-  </style>
-  <link rel="stylesheet" href="/assets/atmos.css">
-  <link rel="stylesheet" href="/assets/atmos-page.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea path — 22 October 2026 · Wilcox et al.</title>
+<meta name="description" content="Idea path for 22 October 2026: Wilcox et al. (2026), climate responses to regional aerosol reductions in the Regional Aerosol Model Intercomparison Project (RAMIP).">
+<link rel="canonical" href="https://particlexclimate.com/idea/2026-10-22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="pxc-shell atmos-sub atmos-read">
-  <header class="ph">
-    <a class="brand" href="/">Particle X Climate</a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden">
-    <label for="nav-toggle" class="menu-toggle" aria-controls="site-nav">Menu</label>
-    <nav id="site-nav" class="pnav">
-      <a href="../overwatch.html">Home</a>
-      <a href="../grant/index.html">Grant path</a>
-      <a href="../paper/index.html">Paper path</a>
-      <a href="index.html" aria-current="true">Idea path</a>
-      <a href="../custom-idea/index.html">Custom idea path</a>
-      <a href="../overwatch.html#team">Team</a>
-      <a href="../overwatch.html#remit">Remit</a>
-    </nav>
-  </header>
-  <div class="wrap">
+<body>
+<div class="band"><div class="w">
+<header class="top"><a class="brand" href="/">Particle X Climate</a><nav aria-label="Site"><a href="/week/">Weeks</a><a href="/grant/">Grants</a><a href="/paper/">Papers</a><a href="/idea/" aria-current="true">Ideas</a></nav></header>
+<h1>Wilcox et al. <span>22 October 2026</span></h1>
+<p class="lead">I asked ten climate models what aerosols do, and they all agreed, to within a factor of 3.5.</p>
+<nav class="toc" aria-label="On this page"><a href="#chosen">Chosen</a><a href="#takeaways">Takeaways</a><a href="#ideas">Ideas</a><a href="#directions">Directions</a><a href="#references">References</a></nav>
+</div></div>
+<main class="w list">
+<section class="row" id="chosen"><h2>Chosen paper</h2><div class="prose">
 
-    <nav class="sticky-toc" aria-label="On this page">
-      <a href="#chosen">Chosen</a>
-      <a href="#takeaways">Takeaways</a>
-      <a href="#ideas">Ideas</a>
-      <a href="#directions">Directions</a>
-      <a href="#references">References</a>
-    </nav>
-
-
-    <section class="hero">
-      <p class="kicker motion-enter">22 October 2026</p>
-      <h1 class="motion-line"><span>Wilcox et al.</span></h1>
-      <p class="lede motion-enter">Takeaways, three ideas, and research directions.</p>
-      <div class="tip joke motion-enter">
-        <p>I asked ten climate models what aerosols do, and they all agreed, to within a factor of 3.5. — Dr. D</p>
-      </div>
-    </section>
-
-    <section id="chosen">
-      <h2 class="motion-reveal">Chosen paper</h2>
+      
       <div class="picked">
         <h3>Distinct climate responses to regional aerosol reductions: an overview of the regional aerosol model intercomparison project</h3>
         <p class="meta">Laura J Wilcox, Bjørn H Samset, Camilla Weum Stjern, Robert J Allen et al. (30 authors in the Crossref record)</p>
@@ -420,10 +34,11 @@
         <p class="url">DOI: <a href="https://doi.org/10.1088/2752-5295/aeb71a" target="_blank" rel="noopener noreferrer">https://doi.org/10.1088/2752-5295/aeb71a</a></p>
         <p class="url">HTML: <a href="https://iopscience.iop.org/article/10.1088/2752-5295/aeb71a" target="_blank" rel="noopener noreferrer">https://iopscience.iop.org/article/10.1088/2752-5295/aeb71a</a> (marked Accepted Manuscript, checked 22 Oct)</p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="takeaways"><h2>Takeaways</h2><div class="prose">
 
-    <section id="takeaways">
-      <h2 class="motion-reveal">Site takeaways</h2>
+      
       <div class="takeaways">
         <h3>What they got right (main result)</h3>
         <p>Air-quality policy is about to cut aerosol emissions in many parts of the world, and RAMIP asks how much that will change climate, where, and whose emissions matter most. Ten Earth system models ran the same experiments, with ten ensemble members requested for each. Sulfur dioxide, black carbon and organic carbon follow a clean-air pathway (SSP1-2.6) instead of staying high (SSP3-7.0), either everywhere or only over East Asia, South Asia, Africa and the Middle East, or North America and Europe. The forcing comes from paired 2050 runs with fixed sea surface temperatures, and the climate responses are averaged over 2035–2049.</p>
@@ -433,10 +48,11 @@
         <p>Two questions stay open. The models disagree more about future forcing than historical forcing (a factor of 3.5 spread for the 2050 global cuts, against 1.8 historically), and some, including UKESM1-0-LL, have relatively small future forcing compared with their historical values. The authors suggest forcing "may be state dependent in some models", perhaps through changes in cloud properties with warming or natural aerosol feedbacks, but do not test either. And because the ten models share no aerosol or chemistry scheme, RAMIP is well placed to ask how model structure shapes the response, a question the paper raises rather than answers. Over Africa the forcing differs between models even in sign in places, which the authors put down to different dust and cloud feedbacks.</p>
         <p class="caveat">Reader caveats (not paper flaws): this is tropospheric air-pollution aerosol under two emission pathways, with forcing from runs that use pre-industrial sea surface temperatures and 2050 emissions. The version read is the peer-reviewed Accepted Manuscript, ahead of the typeset version of record.</p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="ideas"><h2>Ideas</h2><div class="prose">
 
-    <section id="ideas">
-      <h2 class="motion-reveal">Ideas</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Three ideas, each tied to an open problem the authors document. Each is a proposal; nothing here assumes what UKESM or the other models will show.</p>
       <div class="ideas">
         <article id="idea-1">
@@ -444,7 +60,7 @@
           <h3>Why is UKESM1-0-LL's future aerosol forcing smaller than its historical forcing?</h3>
           <p>UKESM1-0-LL already has two fixed-SST forcing pairs: the RFMIP pair (1850 vs 2014 aerosol) and the RAMIP pair (SSP3-7.0 vs SSP1-2.6 aerosol in 2050, with 2050 greenhouse gases). The idea is to follow the forcing chain through each pair, globally and region by region: forcing per unit SO2 emission and per unit aerosol optical depth, sulfate formed per unit SO2, and cloud droplet number and size per unit optical depth.</p>
           <p>The catch is that the two pairs differ in many ways at once, not just one. They differ in greenhouse-gas year, in how polluted the starting point is, in whether aerosol is added or removed, in the size and location of the change (the authors link the larger future spread partly to "the change in the spatial pattern of aerosol emissions"), in which species change, in the chemistry and oxidant state that sets how much sulfate forms, in natural emissions, and possibly in model version (several of these are our inference). Both pairs use pre-industrial sea surface temperatures, so "warming" here can only mean the land and atmosphere adjusting to 2050 greenhouse gases (inferred). The comparison can describe where UKESM's chain differs between the pairs, but it cannot pin the difference on any one cause or show saturation as the reason. An optional pair of new runs that changes only the greenhouse-gas year (2050 aerosol with 1850 greenhouse gases) would isolate that single factor and nothing more; if it also moved ozone or chemistry, it would isolate a greenhouse-gas-plus-chemistry year. That design is ours.</p>
-          <p>Similar base-state tests exist for other models. GFDL-ESM4.1 found the global-mean aerosol ERF "relatively robust" while "regional aerosol ERF differs strongly depending on the background climate and composition" (Zhang et al., 2026), and CESM2 showed "statistically insignificant increases in aerosol ERF when estimated in the different background climates" (White et al., 2025). We found no published UKESM1 test of this kind, which reflects our search, not a finding. The diagnostic stage needs no new simulations: the RFMIP pair is on ESGF, and the RAMIP UKESM runs list the cloud, optical-depth and sulfate-production variables on CEDA. Ananth's UKCA/GLOMAP background suits reading these diagnostics; that link is ours (inferred), not the paper's.</p>
+          <p>Similar base-state tests exist for other models. GFDL-ESM4.1 found the global-mean aerosol ERF "relatively robust" while "regional aerosol ERF differs strongly depending on the background climate and composition" (Zhang et al., 2026), and CESM2 showed "statistically insignificant increases in aerosol ERF when estimated in the different background climates" (White et al., 2025). We found no published UKESM1 test of this kind, which reflects our search, not a finding. The diagnostic stage needs no new simulations: the RFMIP pair is on ESGF, and the RAMIP UKESM runs list the cloud, optical-depth and sulfate-production variables on CEDA. Our UKCA/GLOMAP background suits reading these diagnostics; that link is ours (inferred), not the paper's.</p>
         </article>
         <article id="idea-2">
           <p class="label">Idea 2</p>
@@ -456,7 +72,7 @@
           <p class="label">Idea 3</p>
           <h3>Does aerosol-scheme design organise the spread between models?</h3>
           <p>The authors describe RAMIP as "well suited to exploring the effects of model structural uncertainty", since no two models share an aerosol or chemistry scheme. The companion paper by Allen et al. (2026b) has already split the forcing into its radiation and cloud parts and classed the schemes as modal or bulk. This idea traces each model's chain from emission change to aerosol optical depth, droplet number and aerosol–cloud forcing, and asks whether forcing or droplet response per unit optical depth groups by scheme class. With nine or ten models this is a diagnostic, not a statistical test. UKESM1-0-LL, with the modal GLOMAP-mode scheme, is a natural worked case: Allen et al. report an East Asian spread from "−0.82 W m−2 in UKESM1-0-LL to 3.83 W m−2 in MIROC6". By our reading, neither paper relates the spread to scheme properties (inferred).</p>
-          <p>Feasibility depends on archived variables. The RAMIP data request lists optical depth and droplet number, and condensation-nuclei fields only "where possible". Allen et al. said their data would follow acceptance via ESGF nodes. When we looked, ESGF returned no RAMIP datasets, while the CEDA catalogue lists fixed-SST collections for eight models, including UKESM1-0-LL, but no piClim-370 record for two of Allen et al.'s nine fixed-SST models (GFDL-SPEAR_LO and GISS-E2-1-G); we downloaded no files and have not confirmed these are the exact data behind Allen et al. Ananth's GLOMAP-mode background fits the UKESM case (inferred).</p>
+          <p>Feasibility depends on archived variables. The RAMIP data request lists optical depth and droplet number, and condensation-nuclei fields only "where possible". Allen et al. said their data would follow acceptance via ESGF nodes. When we looked, ESGF returned no RAMIP datasets, while the CEDA catalogue lists fixed-SST collections for eight models, including UKESM1-0-LL, but no piClim-370 record for two of Allen et al.'s nine fixed-SST models (GFDL-SPEAR_LO and GISS-E2-1-G); we downloaded no files and have not confirmed these are the exact data behind Allen et al. Our GLOMAP-mode background fits the UKESM case (inferred).</p>
           <p>The non-linearity left by the missing South America region is not an idea here, as the authors are already running "Rest of the world" simulations.</p>
         </article>
         <article id="references">
@@ -477,25 +93,20 @@
           </ol>
         </article>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="directions"><h2>Research directions</h2><div class="prose">
 
-    <section id="directions">
-      <h2 class="motion-reveal">Research directions</h2>
+      
       <div class="takeaways">
         <p>The three ideas form one programme around a single sentence in the paper: some models, UKESM1-0-LL among them, have relatively small future aerosol forcing compared with their historical values, and the authors suggest forcing "may be state dependent". Clouds and natural aerosol are the two candidate routes, and underneath both sits the question of whether the answer depends on how a model represents aerosol in the first place.</p>
         <p>Idea 1 is the cheapest start, because the forcing pairs already exist; but since they differ in many ways at once, comparing them shows where UKESM's forcing chain changes without naming a single cause, and only new runs that change the greenhouse-gas year alone can isolate that one factor. Idea 2 turns the natural-aerosol route into a budget for one model, starting with whether its natural emissions can respond at all, with Africa as the test region. Idea 3 widens the lens to every model and asks whether the spread follows the way each scheme turns emissions into cloud droplets.</p>
-        <p>The guard-rails hold throughout: this is tropospheric air-pollution aerosol under two emission pathways, forcing comes from fixed-SST runs, responses are averaged over 2035–2049, and nothing here predicts what the models will show. Ananth's GLOMAP-mode experience is relevant to reading UKESM's droplet and size diagnostics; that link is ours (inferred), not the paper's. Each step tests a specific sentence in the paper. Idea 1's optional runs that change only the greenhouse-gas year would be new simulations; everything else uses output that is already archived or listed in the RAMIP data request.</p>
+        <p>The guard-rails hold throughout: this is tropospheric air-pollution aerosol under two emission pathways, forcing comes from fixed-SST runs, responses are averaged over 2035–2049, and nothing here predicts what the models will show. Our GLOMAP-mode experience is relevant to reading UKESM's droplet and size diagnostics; that link is ours (inferred), not the paper's. Each step tests a specific sentence in the paper. Idea 1's optional runs that change only the greenhouse-gas year would be new simulations; everything else uses output that is already archived or listed in the RAMIP data request.</p>
       </div>
-      <p class="signoff">Mrs. Vanguard</p>
-    </section>
-
-    <footer>
-      <a href="/overwatch">Particle X Climate · Research Overwatch</a>
-      <a href="index.html">Back to Idea path</a>
-    </footer>
-  </div>
-  <script src="/assets/atmos-page.js"></script>
-  <script src="/assets/atmos.js"></script>
-  <script src="/assets/motion.js" defer></script>
+      
+    
+</div></section>
+</main>
+<footer class="w foot"><nav aria-label="More"><a href="/">Research Overwatch</a><a href="/idea/">All ideas</a></nav><nav aria-label="Archive"><a href="/custom-idea/">Custom ideas</a><a href="/guess-the-plot">Guess the Plot</a></nav></footer>
 </body>
 </html>

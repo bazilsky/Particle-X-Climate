@@ -33,7 +33,7 @@
   }
 
   // header
-  $('gtp-week').textContent = (isLatest ? "This week's plot · " : 'From the archive · ') + fmtDate(week.id);
+  $('gtp-week').textContent = (isLatest ? 'Latest plot · ' : 'From the archive · ') + fmtDate(week.id);
   // Before a pick: the short reference, plus the paper's full title in small text as a hint (no DOI).
   function shortRef(w) { return w.shortRef || (w.authors + ' (' + w.year + ')' + (w.venue ? ', ' + w.venue : '')); }
   var title = $('gtp-paper-title');

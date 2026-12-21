@@ -1,344 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>@view-transition{navigation:auto}</style>
-  <script>document.documentElement.classList.add('js-ready');</script>
-  <link rel="stylesheet" href="/assets/motion.css">
-  <link rel="stylesheet" href="/assets/studio.css">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thursday paper path — 8 October 2026</title>
-  <meta name="description" content="Thursday paper path for 8 October 2026.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c1915;
-      --muted: #5c564c;
-      --paper: #f6f1e7;
-      --card: #fffdf8;
-      --line: #e2d8c8;
-      --rust: #9a3b24;
-      --rust-soft: #f3e4dc;
-      --teal: #1f4d45;
-      --teal-soft: #e4eeeb;
-      --gold: #8a6a2f;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 480px at 90% -10%, #efe4cf 0%, transparent 55%),
-        var(--paper);
-      font-family: "Source Sans 3", "Segoe UI", sans-serif;
-      font-size: 1.05rem;
-      line-height: 1.55;
-    }
-
-    a { color: var(--rust); }
-
-    .wrap {
-      width: min(1080px, calc(100% - 2.5rem));
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.4rem 0 0.6rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mark {
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 620;
-      letter-spacing: -0.02em;
-      font-size: 1.15rem;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    nav a:hover { color: var(--ink); }
-
-
-    .menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.4rem 0.85rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .menu-toggle:focus-visible {
-      outline: 2px solid var(--rust);
-      outline-offset: 2px;
-    }
-
-    .hero {
-      padding: 3rem 0 2rem;
-    }
-
-    .kicker {
-      margin: 0 0 0.8rem;
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-
-    .lede {
-      margin: 1.1rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    section { padding: 0.5rem 0 2.5rem; }
-
-    h2 {
-      margin: 0 0 1.1rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
-    }
-
-    .papers {
-      display: grid;
-      gap: 1rem;
-    }
-
-    article {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.25rem 1.3rem 1.35rem;
-    }
-
-    article h3 {
-      margin: 0 0 0.65rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: 1.25rem;
-      letter-spacing: -0.01em;
-    }
-
-    .meta {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .url {
-      margin: 0.75rem 0 0;
-      word-break: break-all;
-      font-size: 0.92rem;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      vertical-align: 0.05em;
-      background: var(--rust-soft);
-      color: var(--rust);
-    }
-
-    .note {
-      margin: 1rem 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .devil {
-      margin: 0.75rem 0 0;
-      color: var(--rust);
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .signoff {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.2rem 0 2.4rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    
-    /* always-menu: dropdown at all widths */
-    header {
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    header #site-nav {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 0.35rem 0 0.6rem;
-    }
-    header:has(#nav-toggle:checked) #site-nav,
-    header.nav-open #site-nav {
-      display: flex;
-    }
-    header #site-nav a {
-      padding: 0.65rem 0.2rem;
-      border-bottom: 1px solid var(--line);
-    }
-    header #site-nav a:last-child { border-bottom: 0; }
-
-    @media (max-width: 800px) {
-      header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-      }
-
-      footer { flex-direction: column; }
-    }
-
-    .tip {
-      margin: 1.4rem 0 0;
-      border-left: 3px solid #0d47a1;
-      padding: 0.15rem 0 0.15rem 1.1rem;
-      max-width: 42rem;
-    }
-    .tip p {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-size: 1.08rem;
-      line-height: 1.35;
-    }
-    .tip.joke p { font-weight: 700; color: #0d47a1; }
-  </style>
-  <link rel="stylesheet" href="/assets/atmos.css">
-  <link rel="stylesheet" href="/assets/atmos-page.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thursday paper path — 8 October 2026</title>
+<meta name="description" content="Thursday paper path for 8 October 2026.">
+<link rel="canonical" href="https://particlexclimate.com/paper/2026-10-08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="pxc-shell atmos-sub atmos-read">
-  <header class="ph">
-    <a class="brand" href="/">Particle X Climate</a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden">
-    <label for="nav-toggle" class="menu-toggle" aria-controls="site-nav">Menu</label>
-    <nav id="site-nav" class="pnav">
-      <a href="../overwatch.html">Home</a>
-      <a href="../grant/index.html">Grant path</a>
-      <a href="index.html" aria-current="true">Paper path</a>
-      <a href="../overwatch.html#team">Team</a>
-      <a href="../overwatch.html#remit">Remit</a>
-    </nav>
-  </header>
-  <div class="wrap">
-
-    <section class="hero">
-      <p class="kicker motion-enter">8 October 2026</p>
-      <h1 class="motion-line"><span>Thursday paper path</span></h1>
-      <p class="lede motion-enter">Six most recent remit matches from two blind searches (by publication date), listed newest to oldest. Self-authored papers omitted from the six. Preprints allowed. Older matches held for later weeks; papers already on this site are not repeated. Preprints are marked.</p>
-      <div class="tip joke motion-enter">
-        <p>A walk is not a meeting. — Pulse</p>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="motion-reveal">6 paper weekly highlight</h2>
-      <div class="papers">
-        <article class="motion-reveal">
-          <h3>Spatially uneven impacts of stratospheric aerosol injection on compound dry-heat wave events in the GeoMIP G6sulfur experiment <span class="tag">Preprint</span></h3>
-          <p class="meta">Qi et al. (2026-10-07). EGUsphere.</p>
-          <p class="url"><a href="https://doi.org/10.5194/egusphere-2026-5613" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/egusphere-2026-5613</a></p>
-        </article>
-
-        <article class="motion-reveal">
-          <h3>Modulation of quasi-biennial oscillation by volcanic sulfate aerosols</h3>
-          <p class="meta">Chavan et al. (2026-10-02). Frontiers in Environmental Science.</p>
-          <p class="url"><a href="https://doi.org/10.3389/fenvs.2026.1831183" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fenvs.2026.1831183</a></p>
-        </article>
-
-        <article class="motion-reveal">
-          <h3>Reduced Longwave Absorption of Magnesium Sulfate Aerosol as an Alternative to Sulfuric Acid for Stratospheric Aerosol Injection</h3>
-          <p class="meta">Odelskii et al. (2026-09-30). Geophysical Research Letters.</p>
-          <p class="url"><a href="https://doi.org/10.1029/2026gl124986" target="_blank" rel="noopener noreferrer">https://doi.org/10.1029/2026gl124986</a></p>
-        </article>
-
-        <article class="motion-reveal">
-          <h3>Redistributing Risk: Air-Quality Mortality under Two Stratospheric Aerosol Injection Strategies <span class="tag">Preprint</span></h3>
-          <p class="meta">Wells et al. (2026-09-29). ESS Open Archive.</p>
-          <p class="url"><a href="https://doi.org/10.22541/essoar.15009636/v1" target="_blank" rel="noopener noreferrer">https://doi.org/10.22541/essoar.15009636/v1</a></p>
-        </article>
-
-        <article class="motion-reveal">
-          <h3>Persistent contribution of biogenic emissions to lower stratospheric aerosols via global monsoon convections</h3>
-          <p class="meta">Qie et al. (2026-09-25). Nature Geoscience.</p>
-          <p class="url"><a href="https://doi.org/10.1038/s41561-026-02115-w" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41561-026-02115-w</a></p>
-        </article>
-
-        <article class="motion-reveal">
-          <h3>The Role of Particle Size Distribution in Simulating Aerosol Transport, Radiative Effects and Surface Area of the 2019/20 Australian pyroCb Plume <span class="tag">Preprint</span></h3>
-          <p class="meta">Das et al. (2026-09-25). EGUsphere.</p>
-          <p class="url"><a href="https://doi.org/10.5194/egusphere-2026-5642" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/egusphere-2026-5642</a></p>
-        </article>
-      </div>
-      <p class="note">Thursday paper path of 8 October 2026. Preprints have not finished peer review.</p>
-      <p class="signoff">Mrs. Vanguard</p>
-    </section>
-
-    <footer>
-      <a href="/overwatch">Particle X Climate · Research Overwatch</a>
-      <a href="index.html">Back to Paper path</a>
-    </footer>
-  </div>
-  <script src="/assets/atmos-page.js"></script>
-  <script src="/assets/atmos.js"></script>
-  <script src="/assets/motion.js" defer></script>
+<body>
+<div class="band"><div class="w">
+<header class="top"><a class="brand" href="/">Particle X Climate</a><nav aria-label="Site"><a href="/week/">Weeks</a><a href="/grant/">Grants</a><a href="/paper/" aria-current="true">Papers</a><a href="/idea/">Ideas</a></nav></header>
+<h1>Thursday paper path <span>8 October 2026</span></h1>
+<p class="lead">A walk is not a meeting.</p>
+</div></div>
+<main class="w list">
+<section class="row"><h2>Wednesday <span>7 Oct</span></h2><div>
+<div class="it"><h3><a href="https://doi.org/10.5194/egusphere-2026-5613" target="_blank" rel="noopener noreferrer">Spatially uneven impacts of stratospheric aerosol injection on compound dry-heat wave events in the GeoMIP G6sulfur experiment <span class="tag">Preprint</span></a></h3><p>Qi et al., EGUsphere.</p></div>
+</div></section>
+<section class="row"><h2>Friday <span>2 Oct</span></h2><div>
+<div class="it"><h3><a href="https://doi.org/10.3389/fenvs.2026.1831183" target="_blank" rel="noopener noreferrer">Modulation of quasi-biennial oscillation by volcanic sulfate aerosols</a></h3><p>Chavan et al., Frontiers in Environmental Science.</p></div>
+</div></section>
+<section class="row"><h2>Wednesday <span>30 Sep</span></h2><div>
+<div class="it"><h3><a href="https://doi.org/10.1029/2026gl124986" target="_blank" rel="noopener noreferrer">Reduced Longwave Absorption of Magnesium Sulfate Aerosol as an Alternative to Sulfuric Acid for Stratospheric Aerosol Injection</a></h3><p>Odelskii et al., Geophysical Research Letters.</p></div>
+</div></section>
+<section class="row"><h2>Tuesday <span>29 Sep</span></h2><div>
+<div class="it"><h3><a href="https://doi.org/10.22541/essoar.15009636/v1" target="_blank" rel="noopener noreferrer">Redistributing Risk: Air-Quality Mortality under Two Stratospheric Aerosol Injection Strategies <span class="tag">Preprint</span></a></h3><p>Wells et al., ESS Open Archive.</p></div>
+</div></section>
+<section class="row"><h2>Friday <span>25 Sep</span></h2><div>
+<div class="it"><h3><a href="https://doi.org/10.1038/s41561-026-02115-w" target="_blank" rel="noopener noreferrer">Persistent contribution of biogenic emissions to lower stratospheric aerosols via global monsoon convections</a></h3><p>Qie et al., Nature Geoscience.</p></div>
+<div class="it"><h3><a href="https://doi.org/10.5194/egusphere-2026-5642" target="_blank" rel="noopener noreferrer">The Role of Particle Size Distribution in Simulating Aerosol Transport, Radiative Effects and Surface Area of the 2019/20 Australian pyroCb Plume <span class="tag">Preprint</span></a></h3><p>Das et al., EGUsphere.</p></div>
+</div></section>
+<section class="row"><h2>About this list</h2><div class="prose note">
+<p>Six most recent remit matches from two blind searches (by publication date), listed newest to oldest. Self-authored papers omitted from the six. Preprints allowed. Older matches held for later weeks; papers already on this site are not repeated. Preprints are marked.</p><p>Thursday paper path of 8 October 2026. Preprints have not finished peer review.</p>
+</div></section>
+</main>
+<footer class="w foot"><nav aria-label="More"><a href="/">Research Overwatch</a><a href="/paper/">All paper weeks</a></nav><nav aria-label="Archive"><a href="/custom-idea/">Custom ideas</a><a href="/guess-the-plot">Guess the Plot</a></nav></footer>
 </body>
 </html>

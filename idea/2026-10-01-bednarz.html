@@ -1,378 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>@view-transition{navigation:auto}</style>
-  <script>document.documentElement.classList.add('js-ready');</script>
-  <link rel="stylesheet" href="/assets/motion.css">
-  <link rel="stylesheet" href="/assets/studio.css">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Idea path — Bednarz et al. — 1 October 2026</title>
-  <meta name="description" content="Chosen paper, takeaways, ideas, and research directions for Bednarz et al. on 1 October 2026.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c1915;
-      --muted: #5c564c;
-      --paper: #f6f1e7;
-      --card: #fffdf8;
-      --line: #e2d8c8;
-      --rust: #9a3b24;
-      --rust-soft: #f3e4dc;
-      --teal: #1f4d45;
-      --teal-soft: #e4eeeb;
-      --gold: #8a6a2f;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 480px at 90% -10%, #efe4cf 0%, transparent 55%),
-        var(--paper);
-      font-family: "Source Sans 3", "Segoe UI", sans-serif;
-      font-size: 1.1125rem;
-      line-height: 1.55;
-    }
-
-    a { color: var(--rust); }
-
-    .wrap {
-      width: min(1080px, calc(100% - 2.5rem));
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.4rem 0 0.6rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mark {
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 620;
-      letter-spacing: -0.02em;
-      font-size: 1.15rem;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    nav a:hover { color: var(--ink); }
-
-
-    .menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.4rem 0.85rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .menu-toggle:focus-visible {
-      outline: 2px solid var(--rust);
-      outline-offset: 2px;
-    }
-
-    .hero { padding: 3rem 0 2rem; }
-
-    .kicker {
-      margin: 0 0 0.8rem;
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-
-    .lede {
-      margin: 1.1rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    section { padding: 0.5rem 0 2.5rem; }
-
-    h2 {
-      margin: 0 0 1.1rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
-    }
-
-    .takeaways, .picked, article {
-      text-align: justify;
-      -webkit-hyphens: auto;
-      hyphens: auto;
-    }
-
-    .takeaways, .picked, article {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.25rem 1.3rem 1.35rem;
-    }
-
-    .takeaways { margin-bottom: 1.5rem; }
-    .picked { margin-bottom: 1.5rem; }
-
-    .ideas { display: grid; gap: 1rem; }
-
-    .takeaways h3, .picked h3, article h3 {
-      margin: 0 0 0.65rem;
-      font-family: Fraunces, Georgia, serif;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
-    .picked h3 { font-size: 1.25rem; }
-    .takeaways h3 { font-size: 1.15rem; }
-    article h3 { font-size: 1.2rem; }
-
-    .takeaways h3 + h3 { margin-top: 1.35rem; }
-
-    .takeaways p, .picked p, article p, article li {
-      color: var(--muted);
-      font-size: 1.0425rem;
-    }
-
-    .takeaways p, article p { margin: 0; }
-    .takeaways p + p, article p + p, article p + ul, article ul + p { margin-top: 0.85rem; }
-
-    .takeaways .caveat {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      font-style: italic;
-    }
-
-    .meta { margin: 0; color: var(--muted); font-size: 1.0425rem; }
-
-    .url {
-      margin: 0.75rem 0 0;
-      word-break: break-all;
-      font-size: 0.92rem;
-    }
-
-    article ul {
-      margin: 0.75rem 0 0;
-      padding-left: 1.15rem;
-      text-align: left;
-    }
-
-    article li { margin: 0.35rem 0; }
-
-    .label {
-      margin: 0 0 0.55rem;
-      color: var(--teal);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .fence {
-      margin: 1.25rem 0 0;
-      padding: 1rem 1.15rem;
-      background: var(--rust-soft);
-      border-radius: 12px;
-      color: var(--ink);
-      font-size: 0.95rem;
-    }
-
-    .fence ul { margin: 0.55rem 0 0; padding-left: 1.15rem; }
-    .fence li { margin: 0.35rem 0; }
-
-    .joint {
-      margin: 1.25rem 0 0;
-      max-width: 42rem;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .signoff {
-      margin: 1.25rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.2rem 0 2.4rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-
-    /* Mobile-only sticky TOC */
-    .sticky-toc {
-      display: none;
-    }
-
-    @media (max-width: 700px) {
-      .sticky-toc {
-        display: flex;
-        gap: 0.15rem;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        margin: 0 -1.25rem;
-        padding: 0 0.75rem;
-        min-height: 44px;
-        align-items: stretch;
-        background: var(--card);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 1px 0 rgba(28, 25, 21, 0.04);
-      }
-
-      .sticky-toc a {
-        flex: 0 0 auto;
-        display: inline-flex;
-        align-items: center;
-        padding: 0.65rem 0.7rem;
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.82rem;
-        font-weight: 600;
-        white-space: nowrap;
-        border-bottom: 2px solid transparent;
-      }
-
-      .sticky-toc a:hover,
-      .sticky-toc a:focus {
-        color: var(--ink);
-        border-bottom-color: var(--rust);
-      }
-
-      #chosen, #takeaways, #ideas, #directions, #fences,
-      [id^="idea-"] {
-        scroll-margin-top: 52px;
-      }
-    }
-
-    
-    /* always-menu: dropdown at all widths */
-    header {
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    header #site-nav {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 0.35rem 0 0.6rem;
-    }
-    header:has(#nav-toggle:checked) #site-nav,
-    header.nav-open #site-nav {
-      display: flex;
-    }
-    header #site-nav a {
-      padding: 0.65rem 0.2rem;
-      border-bottom: 1px solid var(--line);
-    }
-    header #site-nav a:last-child { border-bottom: 0; }
-
-    @media (max-width: 800px) {
-      header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-      }
-
-      footer { flex-direction: column; }
-    }
-  </style>
-  <link rel="stylesheet" href="/assets/atmos.css">
-  <link rel="stylesheet" href="/assets/atmos-page.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea path — Bednarz et al. — 1 October 2026</title>
+<meta name="description" content="Chosen paper, takeaways, ideas, and research directions for Bednarz et al. on 1 October 2026.">
+<link rel="canonical" href="https://particlexclimate.com/idea/2026-10-01-bednarz">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="pxc-shell atmos-sub atmos-read">
-  <header class="ph">
-    <a class="brand" href="/">Particle X Climate</a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden">
-    <label for="nav-toggle" class="menu-toggle" aria-controls="site-nav">Menu</label>
-    <nav id="site-nav" class="pnav">
-      <a href="../overwatch.html">Home</a>
-      <a href="../grant/index.html">Grant path</a>
-      <a href="../paper/index.html">Paper path</a>
-      <a href="index.html" aria-current="true">Idea path</a>
-      <a href="../custom-idea/index.html">Custom idea path</a>
-      <a href="../overwatch.html#team">Team</a>
-      <a href="../overwatch.html#remit">Remit</a>
-    </nav>
-  </header>
-  <div class="wrap">
+<body>
+<div class="band"><div class="w">
+<header class="top"><a class="brand" href="/">Particle X Climate</a><nav aria-label="Site"><a href="/week/">Weeks</a><a href="/grant/">Grants</a><a href="/paper/">Papers</a><a href="/idea/" aria-current="true">Ideas</a></nav></header>
+<h1>Bednarz et al. <span>1 October 2026</span></h1>
+<p class="lead">Takeaways, three ideas, and research directions. Sulfur SAI only. Grant-agnostic — no call names.</p>
+<nav class="toc" aria-label="On this page"><a href="#chosen">Chosen</a><a href="#takeaways">Takeaways</a><a href="#ideas">Ideas</a><a href="#directions">Directions</a><a href="#fences">Fences</a></nav>
+</div></div>
+<main class="w list">
+<section class="row" id="chosen"><h2>Chosen paper</h2><div class="prose">
 
-    <nav class="sticky-toc" aria-label="On this page">
-      <a href="#chosen">Chosen</a>
-      <a href="#takeaways">Takeaways</a>
-      <a href="#ideas">Ideas</a>
-      <a href="#directions">Directions</a>
-      <a href="#fences">Fences</a>
-    </nav>
-
-
-    <section class="hero">
-      <p class="kicker motion-enter">1 October 2026 · Paper 1</p>
-      <h1 class="motion-line"><span>Bednarz et al.</span></h1>
-      <p class="lede motion-enter">Takeaways, three ideas, and research directions. Sulfur SAI only. Grant-agnostic — no call names.</p>
-    </section>
-
-    <section id="chosen">
-      <h2 class="motion-reveal">Chosen paper</h2>
+      
       <div class="picked">
         <h3>Stratospheric ozone projections under sulfur-based stratospheric aerosol injection: Insights from the multi-model G6-1.5K-SAI experiment</h3>
         <p class="meta">Bednarz, E. M., et al. (2026): Stratospheric ozone projections under sulfur-based stratospheric aerosol injection: Insights from the multi-model G6-1.5K-SAI experiment. Atmos. Chem. Phys., 26, 12751–12770.</p>
         <p class="url"><a href="https://doi.org/10.5194/acp-26-12751-2026" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/acp-26-12751-2026</a></p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="takeaways"><h2>Paper takeaways</h2><div class="prose">
 
-    <section id="takeaways">
-      <h2 class="motion-reveal">Paper takeaways</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Site-only notes on what the paper delivered.</p>
       <div class="takeaways">
         <h3>What they got right (main result)</h3>
@@ -380,10 +39,11 @@
         <h3>What they didn’t quite nail</h3>
         <p>They listed four candidate processes for UKESM’s dry stratosphere but did not rank which ones matter most. The WITH_HET / NO_HET experiments separate chemistry from transport, but they do not separate residual circulation from mixing. The Antarctic ozone–vortex link is offered as a potential constraint, not a validated observational one, and the paper has no clear Arctic counterpart. A strategy comparison inside UKESM with coupled heterogeneous chemistry remains incomplete. The study covers sulfur SAI only: it does not examine solid particles.</p><p class="caveat">Reader caveat (not a paper flaw): UKESM’s smaller Antarctic loss is not evidence that sulfur SAI is ozone-safe.</p>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="ideas"><h2>Ideas</h2><div class="prose">
 
-    <section id="ideas">
-      <h2 class="motion-reveal">Ideas</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Scientific hooks: what questions are worth chasing.</p>
       <div class="ideas">
         <article id="idea-1">
@@ -402,27 +62,28 @@
           <p>Across G6-1.5K-SAI models, Antarctic springtime column ozone falls relative to SSP2-4.5, but <strong>magnitude</strong> spreads hugely once normalised (CESM ~−44 DU K⁻¹ vs UKESM ~−13 DU K⁻¹ in 2045–2064) — and that inter-model spread outweighs strategy uncertainty for Antarctic ozone. Bednarz’s UKESM WITH_HET vs NO_HET pair shows polar ozone reductions vanish without heterogeneous chemistry on SAI sulfate (halogen-catalyzed loss + circulation coupling), while mid-latitude losses partly survive. Separately, Bednarz reports a very strong correlation (R ≈ −0.95) between Antarctic springtime ozone loss and austral polar-vortex strengthening across models and periods, calling it a potential constraint — the first such demonstration for SAI. A UKESM-focused follow-on would quantify how much of UKESM’s comparatively modest Antarctic ozone loss is halogen activation on SAI sulfate versus dynamical coupling, and test whether the ozone–vortex relationship holds inside UKESM ensembles / early-vs-late halogen eras — distinct from Idea 2’s NH mid-latitude transport-vs-mixing diagnosis.</p>
         </article>
       </div>
-    </section>
+    
+</div></section>
+<section class="row" id="directions"><h2>Research directions</h2><div class="prose">
 
-    <section id="directions">
-      <h2 class="motion-reveal">Research directions</h2>
+      
       <p class="lede" style="margin: 0 0 1.1rem; padding: 0;">Ideas (above) are the scientific hooks — what questions are worth chasing from Bednarz. Directions (below) are how those hooks could become actual UKESM work for you.</p>
       <div class="ideas">
-        <article class="motion-reveal">
+        <article>
           <h3>Direction A ↔ Idea 1 — UKESM stratospheric H₂O process attribution <em>(author documented core; Q1 experiment)</em></h3>
           <p><strong>Hook:</strong> UKESM dries the stratosphere under G6-1.5K-SAI (up to ~−10% H₂O) while CESM/MIROC moisten; Bednarz lists four candidate processes beyond cold-point warming and calls for follow-up to disentangle them <em>(author documented)</em>.</p>
           <p><strong>UKESM next steps:</strong></p>
           <ul><li>Reuse existing UKESM G6-1.5K-SAI vs SSP2-4.5 ensembles (WITH_HET as in Bednarz).</li><li>Tag / budget: tropical tropopause pressure; overshooting convection; extratropical cross-tropopause flux; CH₄→H₂O chemical production <em>(inferred)</em> diagnostic package.</li><li>Optional nudged or process-switched members if budgets alone cannot rank the four factors <em>(inferred)</em>.</li><li>Deliverable shape: ranked process contributions; whether UKESM’s dry stratosphere is a structural feature under subtropical SAI; implications for humidity-sensitive ozone chemistry <strong>within sulfur SAI</strong>.</li></ul>
           <p>Do not treat the four factors as proven mechanisms — they are Bednarz’s candidate list. Experiments disentangle; they do not confirm a preferred story in advance.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction B ↔ Idea 2 — Residual circulation vs mixing for NH mid-latitude ozone <em>(author documented core; Q2 experiment)</em></h3>
           <p><strong>Hook:</strong> NH mid-latitude ozone <strong>sign</strong> disagrees across models (UKESM ~5–10 DU decrease throughout); WITH_HET vs NO_HET shows a transport residual; Bednarz flags residual circulation vs mixing as the open process uncertainty <em>(author documented)</em>.</p>
           <p><strong>UKESM next steps:</strong></p>
           <ul><li>Start from published WITH_HET / NO_HET differencing and age-of-air. That pair separates chemistry from transport — it does <strong>not</strong> already separate residual circulation from mixing.</li><li>Add TEM residual circulation (<em>w</em><em>, streamfunction) and mixing / effective-diffusivity (or equivalent) in 30–60° N lower stratosphere </em>(inferred)* metrics.</li><li>Partition UKESM NH mid-latitude ozone change into chemistry (WITH_HET−NO_HET) vs dynamical pathways (residual circulation vs mixing).</li><li>Interpret against published CESM/MIROC disagreement without claiming to close other models.</li></ul>
           <p>Keep Bednarz’s “and/or” open until UKESM diagnostics separate the two dynamical levers.</p>
         </article>
-        <article class="motion-reveal">
+        <article>
           <h3>Direction C ↔ Idea 3 — Antarctic springtime halogen pathway + ozone–vortex constraint <em>(author documented core)</em></h3>
           <p><strong>Hook:</strong> Antarctic springtime ozone loss under G6-1.5K-SAI is robust in sign but not magnitude (UKESM ~−13 vs CESM ~−44 DU K⁻¹ early period); inter-model spread outweighs strategy uncertainty for Antarctic; polar ozone reductions disappear in UKESM NO_HET; Bednarz reports R ≈ −0.95 ozone–vortex correlation as a potential SAI constraint <em>(author documented)</em>.</p>
           <p><strong>UKESM next steps:</strong></p>
@@ -432,19 +93,13 @@
       </div>
       <p class="joint"><strong>Context only (not a Direction) — Shortlist Q3 / wider strategy–scenario.</strong> Bednarz calls for assessing SAI ozone in a wider strategy and scenario dimension using a multi-model framework, and notes that for <strong>global-mean</strong> column ozone the choice of SAI strategy can outweigh inter-model uncertainty, while for Antarctic spring ozone inter-model spread dominates <em>(author documented)</em>. Earlier UKESM strategy–ozone work (Henry et al. 2024) lacked coupled heterogeneous chemistry on SAI sulfate. That framing stays <strong>context</strong> for interpreting Directions A–C — it is not a fourth idea or a new community GeoMIP deliverable in this packet.</p>
       <div class="fence" id="fences">
-        <strong>Dr. Doubt’s fences that must hold:</strong>
+        <strong>Limits that must hold:</strong>
         <ul><li>Idea 1 / Direction A: Candidate lists stay open; the four H₂O processes are not proven mechanisms. Experiments disentangle; they do not confirm a preferred story.</li><li>Idea 2 / Direction B: WITH_HET/NO_HET separates chemistry from transport, not residual circulation from mixing. Keep “and/or” open until UKESM diagnostics separate the two dynamical levers.</li><li>Idea 3 / Direction C: Do not collapse into Idea 2; do not overclaim the multi-model ozone–vortex R as an observational constraint; no invented Arctic constraint; no “UKESM smaller Antarctic loss ⇒ ozone-safe SAI” story.</li><li>Q3 / strategy: Context only — do not inflate into a primary idea or a new community multi-model GeoMIP as the sole deliverable.</li><li>Document-wide: Primary weight remains sulfur UKESM process depth (Directions A–C). Paper is sulfur SAI only. Solid-particle content is always (inferred) and must not appear as an ozone-safer bridge from these sulfur results.</li></ul>
       </div>
-      <p class="signoff">Mrs. Vanguard</p>
-    </section>
-
-    <footer>
-      <a href="/overwatch">Particle X Climate · Research Overwatch</a>
-      <a href="2026-10-01.html">Back to 1 October</a>
-    </footer>
-  </div>
-  <script src="/assets/atmos-page.js"></script>
-  <script src="/assets/atmos.js"></script>
-  <script src="/assets/motion.js" defer></script>
+      
+    
+</div></section>
+</main>
+<footer class="w foot"><nav aria-label="More"><a href="/">Research Overwatch</a><a href="/idea/">All ideas</a></nav><nav aria-label="Archive"><a href="/custom-idea/">Custom ideas</a><a href="/guess-the-plot">Guess the Plot</a></nav></footer>
 </body>
 </html>

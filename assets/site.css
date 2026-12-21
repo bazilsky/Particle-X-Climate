@@ -1,0 +1,80 @@
+/* Research Overwatch: the one stylesheet for every page.
+   Change the colour or the fonts here and the whole site follows. */
+:root{
+  --accent:#f8eaa6;
+  --ink:#14130c;
+  --soft:#55534a;
+  --head:"Hanken Grotesk",Arial,sans-serif;
+  --text:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+h1,h2,h3,p,ol,ul,li,figure{margin:0;padding:0}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+sub,sup{font-size:.68em;line-height:0}
+.w{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+
+/* colour band: menu, title, one line */
+.band{background:var(--accent);padding:14px 0 28px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px;font-family:var(--head)}
+.top a,.toc a,.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover,.top [aria-current],.toc a:hover,.foot a:hover{text-decoration:underline;text-underline-offset:.3em}
+.brand{font-weight:700}
+.top nav,.toc,.foot nav{display:flex;flex-wrap:wrap;gap:0 22px}
+h1{font:700 clamp(35px,6.8vw,84px)/1 var(--head);letter-spacing:-.04em;margin-top:40px;text-wrap:balance}
+h1 span{display:block;font-weight:400}
+.home h1{font-size:clamp(39px,9.4vw,118px);line-height:.95;letter-spacing:-.05em}
+.lead{font-size:clamp(19px,2.2vw,25px);line-height:1.32;max-width:46ch;margin-top:18px;text-wrap:pretty}
+.toc{font-family:var(--head);font-weight:600;font-size:17px;margin:14px 0 -14px}
+
+/* rows: label on the left, content on the right */
+.list{padding-top:36px}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 30px;padding-bottom:36px;scroll-margin-top:16px}
+h2{font:700 21px/1.24 var(--head);letter-spacing:-.01em}
+h2 span{display:block;font-weight:400}
+h2 a{text-decoration:none}
+h2 a:hover{text-decoration:underline}
+h3{font:600 21px/1.27 var(--head);letter-spacing:-.01em;text-wrap:pretty}
+h3 a{text-decoration:none}
+h3 a:hover{background:var(--accent)}
+.it{padding-bottom:22px}
+.it:last-child{padding-bottom:0}
+.it p,.it li{color:var(--soft);font-size:17px;max-width:66ch;text-wrap:pretty}
+.it p{margin-top:4px}
+.it ul{list-style:none;margin-top:6px}
+.it li{margin-top:3px}
+.it li strong{color:var(--ink)}
+.tag{font-family:var(--head);font-weight:700;font-size:.88em;color:var(--ink)}
+.tag.go{background:var(--accent);padding:0 .3em}
+.plain{list-style:none;columns:2;column-gap:30px}
+.plain li{break-inside:avoid;padding-bottom:6px}
+
+/* long reading: idea pages and notes */
+.prose>*,.prose article>*{max-width:68ch}
+.prose p,.prose ul,.prose ol,.prose blockquote{margin:0 0 14px}
+.prose ul,.prose ol{padding-left:1.2em}
+.prose li{margin-bottom:8px}
+.prose h3{margin:0 0 10px}
+.prose article{padding-bottom:26px}
+.prose article:last-child{padding-bottom:0}
+.prose .meta,.prose .url,.prose .caveat,.note{color:var(--soft);font-size:17px}
+.prose .lede{font-size:21px;line-height:1.4}
+.prose .label{font:700 17px/1.3 var(--head);margin:20px 0 4px}
+.prose code{font-size:.86em}
+.prose>:last-child,.prose article>:last-child{margin-bottom:0}
+.prose .scroll{max-width:100%;overflow-x:auto}
+table{border-collapse:collapse;font-size:16px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-top:1px solid var(--ink)}
+th{font-family:var(--head)}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;font-family:var(--head);font-size:16px;padding-top:4px;padding-bottom:24px}
+
+@media(max-width:700px){
+  .top nav{gap:0 18px;font-size:16px}
+  h1{margin-top:20px}
+  .row{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:38px}
+  h2 span{display:inline}
+  .plain{columns:1}
+}
