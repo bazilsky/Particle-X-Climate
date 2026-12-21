@@ -2,6 +2,8 @@
    Change the colour or the fonts here and the whole site follows. */
 :root{
   --accent:#f8eaa6;
+  --go:#bfe5b5;
+  --nogo:#f7c0b8;
   --ink:#14130c;
   --soft:#55534a;
   --head:"Hanken Grotesk",Arial,sans-serif;
@@ -53,7 +55,10 @@ h3 a:hover{background:var(--accent)}
 .it li{margin-top:3px}
 .it li strong{color:var(--ink)}
 .tag{font-family:var(--head);font-weight:700;font-size:.88em;color:var(--ink)}
-.tag.go{background:var(--accent);padding:0 .3em}
+.tag.go,.tag.maybe,.tag.nogo{padding:.05em .35em;white-space:nowrap}
+.tag.go{background:var(--go)}
+.tag.maybe{background:var(--accent)}
+.tag.nogo{background:var(--nogo)}
 
 /* longer notes */
 .prose>*{max-width:68ch}
