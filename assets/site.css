@@ -109,7 +109,7 @@ body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
 .note{color:var(--soft);font-size:16px}
 .prose>:last-child{margin-bottom:0}
 
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;font-size:15px;padding-top:4px;padding-bottom:24px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;font-size:15px;padding-top:28px;padding-bottom:24px}
 
 @media(max-width:999px){
   .papers{grid-template-columns:1fr 1fr}
