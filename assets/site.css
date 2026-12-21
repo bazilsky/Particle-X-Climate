@@ -74,7 +74,7 @@ h3 a:hover{background:var(--accent)}
 .tag.nogo{background:var(--nogo)}
 
 /* home page: lavender, with each entry as a block */
-.home{--accent:#dcd5ee;--block:#f4f1fa}
+.home{--accent:#e9e5f4;--block:#f7f5fb}
 .home .row{display:block;padding-bottom:32px}
 .home h2{margin-bottom:14px}
 .home h2 span{display:inline;margin-left:.3em}
