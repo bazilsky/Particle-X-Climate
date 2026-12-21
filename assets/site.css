@@ -4,6 +4,7 @@
   --accent:#f8eaa6;
   --block:#fdf8e1;
   --go:#bfe5b5;
+  --maybe:#f8eaa6;
   --nogo:#f7c0b8;
   --ink:#14130c;
   --soft:#55534a;
@@ -77,8 +78,14 @@ h3 a:hover{background:var(--accent)}
 .tag{font-weight:700;font-size:.82em;color:var(--ink)}
 .tag.go,.tag.maybe,.tag.nogo{padding:.05em .35em;white-space:nowrap}
 .tag.go{background:var(--go)}
-.tag.maybe{background:var(--accent)}
+.tag.maybe{background:var(--maybe)}
 .tag.nogo{background:var(--nogo)}
+
+/* paper and grant pages: centred title */
+body:not(.home) h1,body:not(.home) .lead{text-align:center;margin-left:auto;margin-right:auto}
+
+/* grant pages: sky blue (the menu marks which section a page is in) */
+body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
 
 /* home page: lavender, with each entry as a block */
 .home{--accent:#e9e5f4;--block:#f7f5fb}
