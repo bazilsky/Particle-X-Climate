@@ -23,6 +23,7 @@ Follow these steps exactly. Pull `main` first, and build on what is there now, n
    - Every call is a box (`<div class="it">` inside `<div class="cards">`), in this order: a `<p class="by">` line with the label and the funder, the linked title, the details, then `<p class="due"><strong>Deadline</strong> ...</p>` last. The colours and columns appear by themselves.
    - Highlights list Fit, Eligibility and Why it might not fit. Other relevant has one short line instead.
    - Act now uses the same boxes as `<li class="it">` items inside `<ol class="now">`, with the title linked to the call like every other box. NO-GO calls are plain items in `<ul class="out">`.
+   - "Why it might not fit" gives the real remaining reason, and in Other relevant the short line says what holds a MAYBE back. UKRI and NERC calls state the general rule that the contract must last as long as the grant.
    - Label every call: `<span class="tag go">GO</span>` (green dot), `<span class="tag maybe">MAYBE</span>` (yellow dot) or `<span class="tag nogo">NO-GO</span>` (red dot).
 3. **Lists:** add the new week at the top of `paper/index.html` and `grant/index.html`.
 4. **Home page:** in `overwatch.html`, change only the block between the `THIS WEEK` comments: the date, both links and both short lines.
