@@ -28,6 +28,7 @@ Follow these steps exactly. Pull `main` first, and build on what is there now, n
 4. **Home page:** in `overwatch.html`, change only the block between the `THIS WEEK` comments: the date, both links and both short lines.
 
 ## Never add
+- The old names "Paper path" and "Grant path": the sections are called "Research papers" and "Grant search", with no weekday in the title
 - A joke, intro line or "About this list" on the weekly pages
 - Publication dates or weekday headings above the papers
 - Bylines, or names of agents, bots or assistants

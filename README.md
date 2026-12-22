@@ -2,8 +2,8 @@
 
 The website behind [particlexclimate.com](https://particlexclimate.com), home of **Research Overwatch**: new papers and open grants every Wednesday, on solar geoengineering, Earth-system modelling, aerosols and the climate effects of nuclear war.
 
-- **[Paper path](https://particlexclimate.com/paper/)**: six new papers a week
-- **[Grant path](https://particlexclimate.com/grant/)**: open calls, deadlines and who can apply
+- **[Research papers](https://particlexclimate.com/paper/)**: six new papers a week
+- **[Grant search](https://particlexclimate.com/grant/)**: open calls, deadlines and who can apply
 
 It is a simple static site, published from the `main` branch by Cloudflare.
 
