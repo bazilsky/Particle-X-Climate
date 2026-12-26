@@ -79,7 +79,7 @@ h3 a:hover{background:var(--accent)}
 .tag.nogo{background:var(--nogo)}
 
 /* paper and grant pages: centred title */
-body:not(.home,.index) h1,body:not(.home,.index) .lead{text-align:center;margin-left:auto;margin-right:auto}
+body:not(.home) h1,body:not(.home) .lead{text-align:center;margin-left:auto;margin-right:auto}
 
 /* grant pages: sky blue (the menu marks which section a page is in) */
 body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
@@ -120,7 +120,7 @@ body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
 .out .tag{margin-right:4px}
 .out a{color:var(--ink)}
 
-/* sections on the home page and the two index pages */
+/* sections on the home page */
 .part{padding-top:clamp(44px,5.5vw,80px);padding-bottom:clamp(44px,5.5vw,80px)}
 .title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 40px;margin-bottom:clamp(24px,3vw,40px)}
 .title h2{font-size:clamp(34px,4.2vw,60px);line-height:1;letter-spacing:-.03em}
@@ -166,44 +166,8 @@ body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
 .calls p.go,.calls p.maybe{font-weight:600;color:var(--ink);margin:4px 0 8px}
 .calls p.go{color:#5a3d9c}
 .weeks a{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:4px 40px;align-items:baseline;border-top:1px solid var(--ink);padding:18px 0 20px;text-decoration:none}
-.weeks strong,.index .it h3{font:600 26px/1.15 var(--head);letter-spacing:-.02em}
-.weeks a:hover strong,.index .it:hover h3{text-decoration:underline;text-decoration-thickness:2px}
-
-/* index pages: title on the left, one line for each week */
-.index .band .w{display:grid;grid-template-columns:1fr minmax(0,360px);gap:0 64px;align-items:end}
-.index .top{grid-column:1/-1}
-.index .band h1{margin:clamp(40px,6vw,88px) 0 0;text-align:left;font-size:clamp(52px,7.6vw,110px);line-height:.9;letter-spacing:-.045em}
-.index .band .lead{margin:28px 0 0;text-align:left;font-size:18px;border-top:2px solid var(--ink);padding-top:18px}
-.index .it{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:4px 40px;align-items:baseline;position:relative;border-top:1px solid var(--ink);padding:18px 0 20px}
-.index .it h3 a:hover{background:none}
-.index .it h3 a::after{content:"";position:absolute;inset:0}
-.index .it p{font-size:17px;color:var(--ink);margin:0}
-
-/* the grants board (assets/grants.js) */
-.next{display:flex;gap:18px;align-items:center;text-decoration:none}
-.next b{font:600 88px/.8 var(--head);letter-spacing:-.03em;font-variant-numeric:lining-nums}
-.next span{font-size:17px;line-height:1.4}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
-.tools button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font:600 16px var(--text);cursor:pointer}
-.tools button[aria-pressed=true]{background:var(--ink);color:#fff}
-.tools label{flex:1 1 220px;display:flex;align-items:center;gap:10px;font-weight:600;margin-left:4px}
-.tools input{flex:1;min-height:44px;border:1.5px solid var(--ink);border-radius:0;padding:0 14px;font:16px var(--text);background:#fff;color:var(--ink)}
-.count{font-size:16px;color:var(--soft);margin-bottom:20px}
-.months,.call{display:grid;grid-template-columns:2fr 3fr;gap:12px 40px}
-.months div{grid-column:2;position:relative;height:28px;font-size:15px;color:var(--soft)}
-.months span{position:absolute}
-.call{border-top:1px solid var(--ink);padding:16px 0 18px}
-.call h3{font:600 19px/1.3 var(--text);letter-spacing:0}
-.call h3 a:hover{background:none;text-decoration:underline;text-decoration-thickness:2px}
-.call .who{font-size:15px;color:var(--soft);margin-top:3px}
-.call .what{font-size:16px;line-height:1.45}
-.bar{position:relative;height:22px;background:#eef1f3;margin-bottom:8px}
-.bar i{position:absolute;top:0;bottom:0;background:var(--ink);border:2px solid var(--ink)}
-.bar .go{background:#8fbfdf}
-.undated{margin:48px 0 20px;font-size:36px;line-height:1.1;letter-spacing:-.03em}
-.loose{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 40px}
-.loose .call{display:block}
-.loose .what{margin-top:8px}
+.weeks strong{font:600 26px/1.15 var(--head);letter-spacing:-.02em}
+.weeks a:hover strong{text-decoration:underline;text-decoration-thickness:2px}
 
 /* longer notes */
 .prose p,.prose ul,.prose ol,.prose blockquote{margin:0 0 14px}
@@ -230,8 +194,7 @@ body:has(.top a[href="/grant/"][aria-current]){--accent:#d3e5f1}
   .grants .cards,.grants .now{grid-template-columns:minmax(0,1fr);gap:12px}
   .grants .it{padding:18px 18px 20px}
   .out{columns:1;padding:20px 18px 8px}
-  .calls li,.weeks a,.index .it,.index .band .w,.months,.call{grid-template-columns:minmax(0,1fr)}
-  .months div{grid-column:1}
+  .calls li,.weeks a{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:900px){
   .week{grid-template-columns:minmax(0,1fr)}
