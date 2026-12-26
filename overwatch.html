@@ -11,24 +11,62 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/motion.js"></script>
+<script src="/assets/home.js" defer></script>
 </head>
 <body class="home">
-<div class="band"><div class="w">
+<div class="first">
+<div class="w">
 <header class="top"><a class="brand" href="/">Particle X Climate</a><nav aria-label="Site"><a href="/paper/">Research papers</a><a href="/grant/">Research grants</a></nav></header>
+<div class="words">
 <h1>Research Overwatch</h1>
 <p class="lead">New papers and open grants every Wednesday, on solar geoengineering, <span class="nb">Earth-system</span> modelling, aerosols and the climate effects of nuclear war.</p>
-</div></div>
-<main class="w list">
-<!-- THIS WEEK: each Wednesday, update the date, the links and the lines below -->
-<section class="row"><h2>This week <span>23 December</span></h2><div>
-<div class="it"><h3><a href="/paper/2026-12-23">Six new papers</a></h3><p>What aerosol injection could do to rainfall in Africa, metal from burning-up spacecraft, sea-spray aerosol, and how strongly aerosols cool through clouds.</p></div>
-<div class="it"><h3><a href="/grant/2026-12-23">Two grants marked GO</a></h3><p>The Branco Weiss Fellowship closes on 15 January, and NERC Pushing the Frontiers is always open.</p></div>
+<!-- THIS WEEK, part 1 of 4: the top paper (first paper of the week): its link and its short topic -->
+<p class="toppaper">Top paper this week <a href="https://doi.org/10.5194/esd-17-2097-2026" target="_blank" rel="noopener noreferrer">Aerosol injection and African rainfall</a></p>
+<!-- /THIS WEEK, part 1 -->
+<p><a class="more" href="#papers">Latest this week</a></p>
+</div>
+</div>
+<div class="globe"><div><canvas role="img" aria-label="The Earth drawn in thousands of particles, slowly turning, with a thin haze of aerosol around it"></canvas><button type="button" hidden>Pause</button></div></div>
+</div>
+<main>
+<!-- THIS WEEK, part 2 of 4: the date, both links, the first paper large, the other five in the list -->
+<section id="papers" class="w part">
+<div class="title"><h2>This week’s papers</h2><a class="more" href="/paper/2026-12-23">23 December 2026</a></div>
+<div class="week">
+<article class="lead-paper"><p class="topic">Aerosol injection and African rainfall</p><h3><a href="https://doi.org/10.5194/esd-17-2097-2026" target="_blank" rel="noopener noreferrer">Temperature stabilization using Stratospheric Aerosol Injections minimises drying over most African regions only when combined with a strong decarbonization effort</a></h3><p>Egbebiyi et al., Earth System Dynamics.</p></article>
+<ol class="others">
+<li><p class="topic">Spacecraft re-entry</p><h3><a href="https://doi.org/10.1021/acsearthspacechem.6c00293" target="_blank" rel="noopener noreferrer">Laboratory Investigations of the Thermal Ablation of Aluminium Alloys: Towards an Understanding of the Atmospheric Impacts of Spacecraft Demise</a></h3><p>Ocaña et al., ACS Earth and Space Chemistry.</p></li>
+<li><p class="topic">Marine aerosol</p><h3><a href="https://doi.org/10.5194/egusphere-2026-7466" target="_blank" rel="noopener noreferrer">A global assessment of radiative effects from different types of marine aerosol in an Earth System Model <span class="tag">Preprint</span></a></h3><p>Jadav et al., EGUsphere.</p></li>
+<li><p class="topic">Global aerosol</p><h3><a href="https://doi.org/10.5194/acp-26-18217-2026" target="_blank" rel="noopener noreferrer">Global atmospheric aerosol distributions and chemical composition from the Earth's surface to the stratosphere</a></h3><p>Kohl et al., Atmospheric Chemistry and Physics.</p></li>
+<li><p class="topic">Aerosols and clouds</p><h3><a href="https://doi.org/10.5194/acp-26-18159-2026" target="_blank" rel="noopener noreferrer">Strong cloud-mediated aerosol cooling in TaiESM1 diagnosed using cloud radiative kernels and APRP decomposition</a></h3><p>Tsai et al., Atmospheric Chemistry and Physics.</p></li>
+<li><p class="topic">Paris urban plume</p><h3><a href="https://doi.org/10.5194/acp-26-18175-2026" target="_blank" rel="noopener noreferrer">Chemical and optical signatures of light-absorbing carbonaceous aerosol ageing in the Paris urban plume from airborne observations</a></h3><p>Velazquez-Garcia et al., Atmospheric Chemistry and Physics.</p></li>
+</ol>
+</div>
+</section>
+<!-- /THIS WEEK, part 2 -->
+<!-- THIS WEEK, part 3 of 4: the calls under Highlights on the new grant page; data-closes is the deadline, and the days left count down by themselves -->
+<section class="blush"><div class="w part">
+<div class="title"><h2>Grants worth your time</h2><a class="more" href="/grant/">See all calls</a></div>
+<ul class="calls">
+<li><div><p class="left" data-closes="2027-01-15">15 January</p><p>Friday 15 January 2027, 5pm CET (4pm UK)</p></div><div><h3><a href="https://brancoweissfellowship.org/who-should-apply/timelines/" target="_blank" rel="noopener noreferrer">Branco Weiss Fellowship</a></h3><p class="go">GO, Society in Science, ETH Zurich</p><p>Open to any topic. Up to CHF 600,000 over up to five years. Needs an invitation letter from a host, and a doctorate no more than five years old.</p></div></li>
+<li><div><p class="left">Open</p><p>Always open</p></div><div><h3><a href="https://www.ukri.org/opportunity/pushing-the-frontiers-of-environmental-research/" target="_blank" rel="noopener noreferrer">Pushing the frontiers of environmental research</a></h3><p class="go">GO, NERC (UKRI)</p><p>Curiosity-led atmospheric and Earth-system science, up to £950,000 full economic cost. The lead’s contract must last at least as long as the grant.</p></div></li>
+<li><div><p class="left" data-closes="2027-01-18">18 January</p><p>Monday 18 January 2027</p></div><div><h3><a href="https://www.reflective.org/increasing-geomip-models-rfp" target="_blank" rel="noopener noreferrer">Increasing GeoMIP models (RE-1003 RFP), Phase 2</a></h3><p class="maybe">MAYBE, Reflective</p><p>Runs GeoMIP7 aerosol-injection experiments; $500k pool, up to $100k per award. Phase 2 gets only what Phase 1 left.</p></div></li>
+<li><div><p class="left" data-closes="2027-02-16">16 February</p><p>Tuesday 16 February 2027, 16:00 UK time</p></div><div><h3><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-04-11" target="_blank" rel="noopener noreferrer">SRM detection, monitoring, modelling and attribution</a></h3><p class="maybe">MAYBE, European Commission (Horizon Europe)</p><p>The only open call titled for SRM. Needs a multi-partner consortium, so joining as a partner is more realistic than leading.</p></div></li>
+</ul>
 </div></section>
-<!-- /THIS WEEK -->
-<section class="row"><h2>Every week</h2><div class="pair">
-<div class="it"><h3><a href="/paper/">Research papers</a></h3><p>Six new papers a week</p></div>
-<div class="it"><h3><a href="/grant/">Research grants</a></h3><p>Open calls, deadlines and who can apply</p></div>
-</div></section>
+<!-- /THIS WEEK, part 3 -->
+<!-- THIS WEEK, part 4 of 4: the four weeks before this one, newest first -->
+<section class="w part">
+<div class="title"><h2>Earlier weeks</h2><a class="more" href="/paper/">See all weeks</a></div>
+<ul class="weeks">
+<li><a href="/paper/2026-12-16"><strong>16 December</strong> <span>Ice-nucleating particles, aerosol sulfate chemistry, black carbon and CCN, SAI drought impacts, new particle growth and SRM crop suitability.</span></a></li>
+<li><a href="/paper/2026-12-09"><strong>9 December</strong> <span>Biomass-burning organic aerosol, SRM, volcanic stratospheric aerosol, Hunga and wildfire smoke.</span></a></li>
+<li><a href="/paper/2026-12-02"><strong>2 December</strong> <span>UKESM aerosol–cloud, volcanic and SAI climate response, SO2 chemistry, aerosol microphysics and wildfire smoke.</span></a></li>
+<li><a href="/paper/2026-11-25"><strong>25 November</strong> <span>SRM/SAI, marine cloud brightening, volcanic SO2, aerosol microphysics and wildfire smoke.</span></a></li>
+</ul>
+</section>
+<!-- /THIS WEEK, part 4 -->
 </main>
+<footer class="w foot"><span>New every Wednesday</span><nav aria-label="More"><a href="/paper/">All paper weeks</a><a href="/grant/">All grant weeks</a></nav></footer>
 </body>
 </html>
